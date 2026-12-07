@@ -1,0 +1,4 @@
+import LinearIndependenceLog2Pi2.MainTheorem
+
+#print axioms LinearIndependenceLog2Pi2.unified_dilog_linear_independent
+#print axioms LinearIndependenceLog2Pi2.log2_pi2_corollary
