@@ -1,0 +1,42 @@
+name: Unpack LinearIndependenceLog2Pi2 Archive
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'LinearIndependenceLog2Pi2.zip'
+      - '.github/workflows/unpack.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip archive preserving directory structure
+        run: |
+          if [ ! -f LinearIndependenceLog2Pi2.zip ]; then
+            echo "LinearIndependenceLog2Pi2.zip not found; nothing to unpack."
+            exit 0
+          fi
+          unzip -o LinearIndependenceLog2Pi2.zip
+          rm -f LinearIndependenceLog2Pi2.zip
+          sha256sum -c statement_lock.sha256
+
+      - name: Commit and push extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Unpack complete Lean 4 formalization of LinearIndependenceLog2Pi2"
+          git push origin HEAD:main
