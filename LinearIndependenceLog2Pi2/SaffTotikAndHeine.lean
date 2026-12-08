@@ -882,7 +882,7 @@ private lemma hasDerivAt_gaussCos {a : ℝ} (ha : 0 < a) (b : ℝ) :
     have hlim2 := hlim.const_mul (Real.exp (-a * x ^ 2))
     convert hlim2 using 1
     · ext h; simp [smul_eq_mul, div_eq_inv_mul]
-    · ring
+    · ring_nf
 
 private lemma gaussCos_deriv_eq {a : ℝ} (ha : 0 < a) (b : ℝ) :
     (∫ x : ℝ, -x * Real.exp (-a * x ^ 2) * Real.sin (b * x)) = -(b / (2 * a)) * gaussCos a b := by
