@@ -2,6 +2,7 @@ name = "LinearIndependenceLog2Pi2"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["LinearIndependenceLog2Pi2"]
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
