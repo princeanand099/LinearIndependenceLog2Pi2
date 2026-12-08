@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or manuscript, please cite it as below."
+title: "The Linear Independence of 1, log 2, and pi^2 (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: "Anand"
+    given-names: "Prince"
+    email: "princeanand123pc@gmail.com"
+repository-code: "https://github.com/princeanand099/LinearIndependenceLog2Pi2"
+license: Apache-2.0
+date-released: "2026-12-08"
+keywords:
+  - lean4
+  - mathlib
+  - number-theory
+  - transcendence
+  - dilogarithm
+  - linear-independence
