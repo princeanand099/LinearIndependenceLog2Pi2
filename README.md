@@ -3,10 +3,14 @@
 Prince Anand · December 2026
 
 We prove in Lean 4 that for every integer $z \in \mathbb{Z} \setminus \{0, 1, 2\}$, the three real numbers
-$$1, \qquad \log\!\left(1 - \frac{1}{z}\right), \qquad \mathrm{Li}_2\!\left(\frac{1}{z}\right) = \sum_{k=1}^{\infty} \frac{1}{k^2 z^k}$$
+
+$$
+1, \qquad \log\left(1 - \frac{1}{z}\right), \qquad \mathrm{Li}_2\left(\frac{1}{z}\right) = \sum_{k=1}^{\infty} \frac{1}{k^2 z^k}
+$$
+
 are linearly independent over $\mathbb{Q}$. Specializing to $z = -1$ yields the $\mathbb{Q}$-linear independence of $1$, $\log 2$, and $\pi^2$, and in particular the irrationality of $\pi^2 / \log 2$ and $\log 2 + \pi^2$.
 
-The proof constructs $C \times C$ Hankel determinants $J_q$ in the $8 : 1 : 5$ parameter regime $(A, B, C) = \bigl(4q, \frac{q-1}{2}, \frac{5q+1}{2}\bigr)$, resolves the boundary divergence at $z = -1$ via a rational continuation and a bent-contour integral representation, establishes $q$-adic nonvanishing $v_q(\det H_q) = \frac{7(q-1)}{2}$ for all primes $q > Q_0(z, d)$, bounds local $p$-adic denominators via binomial-basis scaling and a Schur–Cauchy–Binet bound integrated through the Prime Number Theorem to $I_{\mathrm{odd}} < 0.359292624$, and derives archimedean upper bounds via Heine's determinant identity, Saff–Totik's conditional negative definiteness theorem, and kernel-verified outward-rounded fixed-point interval arithmetic across all four regimes ($z = -1$, $z \le -2$, $z = 3$, and $z \ge 4$).
+The proof constructs $C \times C$ Hankel determinants $J_q$ in the $8 : 1 : 5$ parameter regime $(A, B, C) = (4q, (q-1)/2, (5q+1)/2)$, resolves the boundary divergence at $z = -1$ via a rational continuation and a bent-contour integral representation, establishes $q$-adic nonvanishing $v_q(\det H_q) = \frac{7(q-1)}{2}$ for all primes $q > Q_0(z, d)$, bounds local $p$-adic denominators via binomial-basis scaling and a Schur–Cauchy–Binet bound integrated through the Prime Number Theorem to $I_{\mathrm{odd}} < 0.359292624$, and derives archimedean upper bounds via Heine's determinant identity, Saff–Totik's conditional negative definiteness theorem, and kernel-verified outward-rounded fixed-point interval arithmetic across all four regimes ($z = -1$, $z \le -2$, $z = 3$, and $z \ge 4$).
 
 ## Lean formalization
 
