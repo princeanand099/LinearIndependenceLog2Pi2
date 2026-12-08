@@ -1,0 +1,1135 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\pagestyle{plain}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\definecolor{linkblue}{RGB}{20,60,130}
+\definecolor{citegreen}{RGB}{0,110,50}
+
+\hypersetup{
+ colorlinks=true,
+ linkcolor=linkblue,
+ citecolor=citegreen,
+ urlcolor=linkblue
+}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\begin{document}
+
+\begin{center}
+ {\LARGE The Linear Independence of $1$, $\log 2$, and $\pi^2$}\\[10pt]
+ {\large Prince Anand}\\[6pt]
+ {\normalsize December 2026}
+\end{center}
+\vspace{8pt}
+
+\begin{quote}\small
+\noindent\textbf{Abstract.}
+We prove that for every integer $z \in \Z \setminus \{0,1,2\}$, the three real numbers $1$, $\log(1 - 1/z)$, and $\Li_2(1/z)$ are linearly independent over $\Q$. Specializing to $z = -1$ yields the $\Q$-linear independence of $1$, $\log 2$, and $\pi^2$, and in particular the irrationality of $\pi^2/\log 2$ and $\log 2 + \pi^2$. The proof combines a bent-contour integral representation for Hankel determinants, a $q$-adic nonvanishing argument with vanishing polynomial-tail interference, a Schur--Cauchy--Binet prime-valuation bound, and logarithmic potential estimates via Frostman's inequality.
+\end{quote}
+\vspace{6pt}
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+
+For each integer $s \ge 1$ and complex variable $w$ in the closed unit disk $|w| \le 1$ (excluding $w = 1$ when $s = 1$), the $s$-th polylogarithm is defined by the power series
+\[
+ \Li_s(w) := \sum_{k=1}^{\infty} \frac{w^k}{k^s}.
+\]
+At $s = 1$ this reduces to $-\log(1 - w)$, while at $s = 2$ it yields the classical dilogarithm $\Li_2(w)$, whose evaluations at $w = 1$ and $w = -1$ give $\zeta(2) = \pi^2/6$ and $\Li_2(-1) = -\pi^2/12$. By Euler's formula $\zeta(2k) \in \Q^\times \pi^{2k}$ and Lindemann's transcendence theorem, the individual constants $\log 2$ and $\pi^2$ are transcendental over $\Q$. In contrast, Grothendieck's period conjecture for mixed Tate motives predicts that $\pi$, $\log 2$, and all odd zeta values $\zeta(3), \zeta(5), \dots$ are algebraically independent over $\Q$, yet almost nothing is known concerning $\Q$-linear relations among periods of distinct weights. A central test case of this problem is the triple $(1, \log 2, \pi^2)$, combining a period of weight~$1$ with a period of weight~$2$: even the irrationality of the quotient $\pi^2 / \log 2$ and of the sum $\log 2 + \pi^2$ has remained open.
+
+The triple $(1, \log 2, \pi^2)$ is the boundary specialization $z = -1$ of the one-parameter family
+\begin{equation}\label{eq:dilog-family}
+ 1, \qquad \log\!\left(1 - \frac{1}{z}\right) = -\sum_{k=1}^{\infty} \frac{1}{k z^k}, \qquad \Li_2\!\left(\frac{1}{z}\right) = \sum_{k=1}^{\infty} \frac{1}{k^2 z^k},
+\end{equation}
+since $\log(1 - 1/(-1)) = \log 2$ and $\Li_2(-1) = -\pi^2/12$. Following Ap\'ery's proof~\cite{Apery1979} of the irrationality of $\zeta(2)$ and $\zeta(3)$ and Beukers's unit-square integral reformulation~\cite{Beukers1979}, rational approximations to~\eqref{eq:dilog-family} at reciprocals of integers have been investigated by several methods. Hata~\cite{Hata1993} constructed Legendre-type rational approximations to the dilogarithm and proved the $\Q$-linear independence of $1$, $\log(1 - 1/z)$, and $\Li_2(1/z)$ for all integers $z \ge 7$ and $z \le -5$. Rhin and Viola~\cite{RhinViola2005,RhinViola2019} introduced a five-parameter permutation-group method for double integrals of the dilogarithm, extending the positive range to $z \ge 6$ and deriving irrationality measures for $\Li_2(1/z)$. Viola and Zudilin~\cite{ViolaZudilin2018} extended this construction to four-dimensional linear independence including $\Li_3(1/z)$ for $z \ge 9$ and $z \le -8$, and Prellberg~\cite{Prellberg2026} used Rhin--Viola and Viola--Zudilin integrals to prove the irrationality of $\Li_2(-1/4)$, $\Li_2(1/5)$, and $\Li_2(-1/3)$.
+
+More recently, Calegari, Dimitrov, and Tang~\cite{CDT2024} established an arithmetic holonomy bound proving the $\Q$-linear independence of $1$, $\zeta(2)$, and $L(2, \chi_{-3})$. Independently, building on Hankel determinant constructions studied by Haynes and Zudilin~\cite{HaynesZudilin2015} and Zudilin~\cite{Zudilin2017}, Fauzan~\cite{Fauzan2026} proved the irrationality of $\zeta(5)$ via large-dimension Hankel determinants and logarithmic potential theory, and Lai~\cite{Lai2026} combined this determinant method with simultaneous rational approximations to establish the $\Q$-linear independence of $1$, $\zeta(3)$, and $\zeta(4)$. Nevertheless, the three-dimensional $\Q$-linear independence of $1$, $\log(1 - 1/z)$, and $\Li_2(1/z)$ remained open for all eight integers $z \in \{-4, -3, -2, -1, 2, 3, 4, 5\}$, foremost among them $z = -1$.
+
+In this paper, we settle every integer $z \in \Z \setminus \{0, 1, 2\}$, including $z = -1$.
+
+\begin{theorem}\label{thm:unified}
+For every integer $z \in \Z \setminus \{0, 1, 2\}$, the three real numbers
+\[
+ 1, \qquad \log\!\left(1 - \frac{1}{z}\right), \qquad \Li_2\!\left(\frac{1}{z}\right)
+\]
+are linearly independent over $\Q$. In particular, $\Q$-linear independence holds for every negative integer $z \le -1$ and every positive integer $z \ge 3$.
+\end{theorem}
+
+Specializing Theorem~\ref{thm:unified} to $z = -1$, where $\log(1 - 1/(-1)) = \log 2$ and $\Li_2(-1) = -\pi^2/12$, yields the following immediate consequence.
+
+\begin{corollary}\label{cor:main}
+The three real numbers $1$, $\log 2$, and $\pi^2$ are linearly independent over $\Q$. In particular, $\pi^2/\log 2$ and $\log 2 + \pi^2$ are irrational.
+\end{corollary}
+
+\begin{remark}\label{rem:z2}
+The only integer outside the singularities $z \in \{0, 1\}$ not covered by Theorem~\ref{thm:unified} is $z = 2$. At $z = 2$, we have $\log(1 - 1/2) = -\log 2$ and Euler's reflection identity $\Li_2(1/2) = \frac{\pi^2}{12} - \frac{1}{2}(\log 2)^2$, so the $\Q$-linear independence of $1$, $\log(1/2)$, and $\Li_2(1/2)$ is equivalent to that of $1$, $\log 2$, and $\pi^2 - 6(\log 2)^2$. In the $8:1:5$ parameter regime used in this paper, the external field $Q_2^+(u)$ on $[\frac{1}{8}, \infty)$ does not decay rapidly enough to overcome the arithmetic denominator cost.
+\end{remark}
+
+The proof of Theorem~\ref{thm:unified} proceeds by contradiction. Assume that there exist an integer $z \in \Z \setminus \{0, 1, 2\}$ and a nonzero triple $(a, b, d) \in \Z^3 \setminus \{(0, 0, 0)\}$ such that
+\begin{equation}\label{eq:lin-rel}
+ a + b \log\!\left(1 - \frac{1}{z}\right) + d \Li_2\!\left(\frac{1}{z}\right) = 0.
+\end{equation}
+If $d = 0$, then $a \neq 0$ and $b \neq 0$ (since $z \in \Z \setminus \{0, 1, 2\}$ implies $1 - 1/z \in \Q_{>0} \setminus \{1\}$, so $\log(1 - 1/z) \neq 0$, and $(a, b) = (0, 0)$ is excluded). Exponentiating~\eqref{eq:lin-rel} yields $e^{a} = (1 - 1/z)^{-b} \in \Q$, contradicting the irrationality of $e^{a}$ for every nonzero integer $a$ (which follows elementarily via Niven's integral method). Throughout the remainder of the paper, we therefore fix $z \in \Z \setminus \{0, 1, 2\}$ and $(a, b, d) \in \Z^3$ satisfying~\eqref{eq:lin-rel} with $d \neq 0$.
+
+For every odd prime $q \ge 5$, we set
+\begin{equation}\label{eq:params}
+ A := 4q, \qquad B := \frac{q - 1}{2}, \qquad C := \frac{5q + 1}{2},
+\end{equation}
+and consider the simple-pole rational function
+\begin{equation}\label{eq:Rq-def}
+ R_q(t) := \frac{A!}{B!^2} \frac{(t - B)_B^2}{(t)_{A+1}} = \sum_{k=0}^{A} \frac{c_k}{t + k}, \qquad c_k := (-1)^k \binom{A}{k} \binom{k + B}{B}^2 \in \Z.
+\end{equation}
+We associate to $R_q(t)$ and the relation~\eqref{eq:lin-rel} a rational linear functional $\mathcal{L}_q : \Q[t] \to \Q$, form the $C \times C$ Hankel matrix $H_q := \big(\mathcal{L}_q(t^{i+j})\big)_{0 \le i, j < C}$, and study its normalized determinant
+\begin{equation}\label{eq:Jq-def}
+ J_q := \frac{\det H_q}{\prod_{i=0}^{C-1} i!^2} \in \Q.
+\end{equation}
+A key feature of the parameters~\eqref{eq:params} is that $2C - 2 = 5q - 1$ exceeds $A - 2B = 3q + 1$. Consequently, Euclidean division of $t^{i+j} R_q(t)$ leaves a nontrivial polynomial quotient $Q_{i+j}(t)$ of degree up to $2q - 2$, splitting the Hankel matrix as $H_q = H_{\mathrm{pole}} + H_{\mathrm{poly}}$. Extending $C/A$ past the pole-only threshold $3/8$ to $5/8$ is what yields a negative logarithmic energy balance at $z = -1$.
+
+The paper is organized as follows. In Section~\ref{sec:contour}, we overcome the divergence of $\sum_{k=1}^{\infty} k^r (-1)^k$ at $z = -1$ by defining $\mathcal{L}_q(P)$ algebraically via the rational continuation $T_r(w) \in \Z[(w-1)^{-1}]$ and identifying it with a contour integral along the bent contour $\gamma_- = \{x_0 + \kappa|y| + iy\}$ by dominated convergence as $w = -x \to -1^-$. In Section~\ref{sec:nonvanishing}, we prove that every entry of $H_{\mathrm{poly}}$ is divisible by $q^4$, whereas all $C$ smallest marginal $q$-adic valuations of $H_{\mathrm{pole}}$ are at most $3$; thus $H_{\mathrm{poly}}$ drops out of the leading $q$-adic term of $\det H_q$, which factors across residue classes modulo $q$ into four nonvanishing integer polynomials $P_0, P_1, P_2, P_3$, giving $v_q(\det H_q) = \frac{7(q-1)}{2}$ and $J_q \neq 0$ for all primes $q > Q_0(z, d)$.
+
+In Sections~\ref{sec:local-padic} and~\ref{sec:prime-sum}, we bound the denominators of $J_q$ at every prime $p$. Passing to the binomial basis $P_i(t) = \binom{t}{i}$ clears all $(z-1)$-adic denominators at asymptotic cost $\frac{1}{16} A^2 \log|z - 1|$, while for $p \in (\sqrt{2C}, A]$ coprime to $z(z-1)$, a Schur--Cauchy--Binet prime-valuation bound integrates via the Prime Number Theorem to a rational constant $I_{\mathrm{odd}} < 0.359292624$, producing integers $M_q > 0$ with $M_q J_q \in \Z \setminus \{0\}$ and $\limsup_{q \to \infty} A^{-2} \log M_q \le I_{\mathrm{odd}} + \frac{1}{16}\log|z - 1|$. Finally, in Sections~\ref{sec:analytic} and~\ref{sec:certification}, Heine's determinant identity, Stirling's formula on $\mathrm{Re}(t - B) \ge \frac{1}{2}$, subharmonic circle-smoothing, log-Lipschitz potential regularity, and Saff--Totik's conditional negative definiteness theorem bound $\limsup_{q \to \infty} A^{-2}\log|J_q|$ in terms of a test probability measure $\nu$. Uniform monotonicity reduces all $z \ge 4$ to $z = 4$ and all $z \le -2$ to $z = -2$, and outward-rounded interval arithmetic applied to the four rational piecewise-constant measures tabulated in Appendix~\ref{app:measures} yields a negative net exponent in every regime, contradicting $|M_q J_q| \ge 1$.
+
+\medskip
+\noindent\textbf{Notation.}
+Throughout the paper, $q \ge 5$ denotes an odd prime and $(A, B, C)$ are given by~\eqref{eq:params}, with asymptotic ratios $b := \frac{1}{8}$ and $c := \frac{5}{8}$. For $x \in \C$ and $n \in \Z_{\ge 0}$, the Pochhammer symbol (rising factorial) is defined by $(x)_n := \prod_{j=0}^{n-1} (x + j)$, with $(x)_0 := 1$. For any positive integer $N$, we set $d_N := \lcm(1, 2, \dots, N)$. For a rational prime $p$, $v_p : \Q \to \Z \cup \{\infty\}$ denotes the $p$-adic valuation normalized by $v_p(p) = 1$, $\Z_p$ denotes the ring of $p$-adic integers, and $\Z_p^\times$ its group of units. For $k \in \Z_{\ge 0}$ and $w \in \C \setminus \{0\}$, we write
+\[
+ H_k(w) := \sum_{j=1}^{k} \frac{w^j}{j}, \qquad H_{k,2}(w) := \sum_{j=1}^{k} \frac{w^j}{j^2},
+\]
+with $H_0(w) := 0$ and $H_{0,2}(w) := 0$.
+
+%==============================================================================
+\section{Rational Functions, Analytic Continuation, and Bent-Contour Representations}\label{sec:contour}
+%==============================================================================
+
+In classical Pad\'e and Hankel determinant constructions for polylogarithms at $1/z$ with $|z| > 1$, one attaches to a rational function $R_q(t)$ the linear functional sending a polynomial $P(t)$ to a linear combination of the convergent series $\sum_{k=1}^{\infty} (P R_q)(k) z^{-k}$ and $\sum_{k=1}^{\infty} (P R_q)'(k) z^{-k}$. When the degree of $P$ is at most $A - 2B = 3q + 1$, the product $P(t) R_q(t)$ vanishes to order at least $2$ at infinity, so its partial-fraction expansion has no polynomial quotient and the resulting functional is a pure sum over the poles $0, -1, \dots, -A$. In our $8:1:5$ parameter regime~\eqref{eq:params}, however, the entries of the $C \times C$ Hankel matrix require polynomials $P(t) = t^{i+j}$ of degree up to $2C - 2 = 5q - 1 > 3q + 1$. Consequently, Euclidean division of $P(t) R_q(t)$ produces a nontrivial polynomial quotient $Q_P(t)$ of degree up to $2q - 2$. At $z = -1$, the associated alternating series $\sum_{k=1}^{\infty} k^r (-1)^k$ diverges, so a direct series definition fails at the boundary point of greatest interest.
+
+The purpose of this section is to resolve this boundary obstruction. We first record the partial-fraction decomposition of $P(t) R_q(t)$ (Lemma~\ref{lem:partial-frac}) and the rational continuation of the geometric-series sums $T_r(w) = \sum_{k=1}^{\infty} k^r w^{-k}$ across $|w| = 1$ away from $w = 1$ (Lemma~\ref{lem:Tr-rational}). This permits an algebraic definition of the rational linear functional $\mathcal{L}_q : \Q[t] \to \Q$ valid simultaneously for all $z \in \Z \setminus \{0, 1, 2\}$, including $z = -1$. We then establish uniform trigonometric bounds along the hairpin contour $\gamma_+$ and the bent contour $\gamma_-$ (Lemma~\ref{lem:trig-bounds}), and prove that $\mathcal{L}_q(P)$ admits a contour integral representation along $\gamma_+$ for $z \ge 3$ and along $\gamma_-$ for all $z \le -1$, including $z = -1$ via dominated convergence (Proposition~\ref{prop:contour-rep}).
+
+\begin{lemma}\label{lem:partial-frac}
+Let $q \ge 5$ be an odd prime and let $R_q(t)$ be given by~\eqref{eq:Rq-def}.
+\begin{enumerate}
+ \item The rational function $R_q(t)$ has simple poles at $t = 0, -1, \dots, -A$ with integer residues $c_k = (-1)^k \binom{A}{k} \binom{k + B}{B}^2$, double zeros at $t = 1, 2, \dots, B$, and vanishes to order $3q + 2$ at infinity.
+ \item For every polynomial $P(t) \in \Q[t]$, there exists a unique polynomial quotient $Q_P(t) \in \Q[t]$ such that
+ \begin{equation}\label{eq:partial-frac}
+ P(t) R_q(t) = Q_P(t) + \sum_{k=0}^{A} \frac{c_k P(-k)}{t + k}.
+ \end{equation}
+ Moreover, $Q_P \equiv 0$ whenever $\deg P \le A - 2B = 3q + 1$, and $\deg Q_P \le \max(0, \deg P - 3q - 2)$ in general.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By definition of the rising factorial, $(t - B)_B = \prod_{j=0}^{B-1} (t - B + j) = \prod_{j=1}^{B} (t - j)$, which has simple zeros at $t = 1, \dots, B$, so $(t - B)_B^2$ has degree $2B = q - 1$ and double zeros at $1, \dots, B$. The denominator $(t)_{A+1} = \prod_{j=0}^{A} (t + j)$ has degree $A + 1 = 4q + 1$ and simple zeros at $t = 0, -1, \dots, -A$. Thus $R_q(t)$ vanishes to order $(A + 1) - 2B = 3q + 2$ at infinity. At $t = -k$ ($0 \le k \le A$), we have
+\[
+ \left.\frac{d}{dt}(t)_{A+1}\right|_{t=-k} = \prod_{\substack{0 \le j \le A \\ j \neq k}} (j - k) = (-1)^k k!\,(A - k)!,
+\]
+and $(-k - B)_B = \prod_{j=1}^{B} (-k - j) = (-1)^B \frac{(k + B)!}{k!}$. Hence
+\[
+ \Res_{t=-k} R_q(t) = \frac{A!}{B!^2} \frac{(-k - B)_B^2}{(-1)^k k!\,(A - k)!} = (-1)^k \binom{A}{k} \binom{k + B}{B}^2 = c_k \in \Z.
+\]
+This proves~(1). For~(2), write $P(t) = P(-k) + (t + k) S_k(t)$ with $S_k \in \Q[t]$ for each $0 \le k \le A$; then
+\[
+ P(t) R_q(t) - \sum_{k=0}^{A} \frac{c_k P(-k)}{t + k} = \sum_{k=0}^{A} c_k S_k(t) \in \Q[t],
+\]
+which gives the unique polynomial quotient $Q_P(t)$. Since $P(t) R_q(t) = O(|t|^{\deg P - 3q - 2})$ as $|t| \to \infty$, we have $Q_P \equiv 0$ whenever $\deg P \le 3q + 1$, and $\deg Q_P \le \max(0, \deg P - 3q - 2)$ otherwise.
+\end{proof}
+
+To evaluate the polynomial quotient $Q_P(t)$ against the geometric-series weights at $z = -1$, we next examine the rational continuation of the series
+\begin{equation}\label{eq:Tr-def}
+ T_r(w) := \sum_{k=1}^{\infty} k^r w^{-k} \qquad (|w| > 1,\; r \in \Z_{\ge 0}).
+\end{equation}
+
+\begin{lemma}\label{lem:Tr-rational}
+For every integer $r \ge 0$, the function $T_r(w)$ extends to a rational function in $\Q(w)$ whose only pole lies at $w = 1$ of order $r + 1$. It satisfies $T_0(w) = (w - 1)^{-1}$ and the recurrence
+\begin{equation}\label{eq:Tr-rec}
+ (w - 1) T_r(w) = 1 + \sum_{s=0}^{r-1} \binom{r}{s} T_s(w) \qquad (r \ge 1).
+\end{equation}
+In particular, $T_r(w) \in \Z[(w - 1)^{-1}]$ for all $r \ge 0$, and $T_r(w)$ is analytic at $w = -1$ with values $T_r(-1) \in \Z[2^{-1}]$ (for instance, $T_0(-1) = -\frac{1}{2}$ and $T_1(-1) = -\frac{1}{4}$).
+\end{lemma}
+
+\begin{proof}
+For $|w| > 1$, the geometric series gives $T_0(w) = \sum_{k=1}^{\infty} w^{-k} = (w - 1)^{-1}$. For $r \ge 1$, re-indexing the absolutely convergent series~\eqref{eq:Tr-def} gives
+\[
+ w T_r(w) = \sum_{k=1}^{\infty} k^r w^{-(k-1)} = 1 + \sum_{k=1}^{\infty} (k + 1)^r w^{-k} = 1 + \sum_{s=0}^{r} \binom{r}{s} T_s(w).
+\]
+Subtracting $T_r(w)$ from both sides yields~\eqref{eq:Tr-rec}. By induction on $r$, $T_r(w)$ is a polynomial in $(w - 1)^{-1}$ with integer coefficients of degree $r + 1$ and leading term $r!(w - 1)^{-(r+1)}$, so its sole pole is at $w = 1$ of order $r + 1$. Evaluating at $w = -1$ gives $T_r(-1) \in \Z[2^{-1}]$, with $T_0(-1) = -1/2$ and $T_1(-1) = (1 + T_0(-1))/(-2) = -1/4$.
+\end{proof}
+
+Writing the quotient polynomial in~\eqref{eq:partial-frac} as $Q_P(t) = \sum_{r \ge 0} q_r t^r$, we now define the rational linear functional $\mathcal{L}_q : \Q[t] \to \Q$ associated with $z \in \Z \setminus \{0, 1, 2\}$ and $(a, b, d) \in \Z^3$ by
+\begin{equation}\label{eq:Lq-def}
+ \mathcal{L}_q(P) := \mathcal{L}_q^{\mathrm{pole}}(P) + \mathcal{L}_q^{\mathrm{poly}}(P),
+\end{equation}
+where
+\begin{align}
+ \mathcal{L}_q^{\mathrm{pole}}(P) &:= \sum_{k=0}^{A} c_k P(-k) z^k \Big( -a + b H_k(z^{-1}) - d H_{k,2}(z^{-1}) \Big), \label{eq:Lq-pole} \\
+ \mathcal{L}_q^{\mathrm{poly}}(P) &:= -b \sum_{r \ge 0} q_r T_r(z) - d \sum_{r \ge 1} r q_r T_{r-1}(z). \label{eq:Lq-poly}
+\end{align}
+The $C \times C$ Hankel matrix $H_q := \big(\mathcal{L}_q(t^{i+j})\big)_{0 \le i, j < C}$ therefore decomposes as
+\begin{equation}\label{eq:Hq-decomp}
+ H_q = H_{\mathrm{pole}} + H_{\mathrm{poly}}, \qquad H_{\mathrm{pole}} = \sum_{k=0}^{A} w_k v_k v_k^{\mathsf{T}},
+\end{equation}
+where the weights $w_k \in \Q$ and column vectors $v_k \in \Z^C$ are defined by
+\begin{equation}\label{eq:wk-vk}
+ w_k := c_k z^k \Big( -a + b H_k(z^{-1}) - d H_{k,2}(z^{-1}) \Big), \qquad v_k := \big(1, -k, (-k)^2, \dots, (-k)^{C-1}\big)^{\mathsf{T}}.
+\end{equation}
+
+Next, we introduce the two integration contours that represent $\mathcal{L}_q(P)$ analytically. Let $x_0 := B + \frac{1}{2} = \frac{q}{2}$.
+\begin{itemize}
+ \item For $z \ge 3$, let $\gamma_+$ be the positively oriented hairpin contour enclosing $[B + 1, \infty)$:
+ \begin{align*}
+ \gamma_+ &:= \left\{x - \frac{i}{2} : x \text{ from } x_0 \text{ to } +\infty\right\} \cup \left\{x + \frac{i}{2} : x \text{ from } +\infty \text{ to } x_0\right\} \\
+ &\quad \cup \left\{x_0 + i y : y \text{ from } \frac{1}{2} \text{ to } -\frac{1}{2}\right\}.
+ \end{align*}
+ \item For $z = -m \le -1$ (so $m = |z| \ge 1$), fix a slope $\kappa \in (0, 1)$ and let $\gamma_-$ be the bent contour enclosing $[B + 1, \infty)$ counterclockwise:
+ \[
+ \gamma_- := \big\{x_0 + \kappa |y| + i y : y \text{ from } +\infty \text{ down to } -\infty\big\}.
+ \]
+\end{itemize}
+Before applying the residue theorem and passing to the limit $x \to 1^+$ along $\gamma_-$, we record the uniform trigonometric bounds on $\gamma_+$, $\gamma_-$, and the vertical closing segments $\mathrm{Re}(t) = N + \frac{1}{2}$.
+
+\begin{lemma}\label{lem:trig-bounds}
+Fix $\kappa \in (0, 1)$ and an odd prime $q \ge 5$, so $x_0 = \frac{q}{2} \in \Z + \frac{1}{2}$.
+\begin{enumerate}
+ \item Along $\gamma_+$, there is an absolute constant $K_+ > 0$ such that $|\cot(\pi t)| \le K_+$ and $|\sin(\pi t)|^{-2} \le K_+$.
+ \item Along $\gamma_-$, there is a constant $K_0 = K_0(\kappa) > 0$ (independent of $q$) such that
+ \[
+ \left|\frac{\pi}{\sin(\pi t)}\right| \le K_0 e^{-\pi |y|}, \qquad |\cot(\pi t)| \le K_0
+ \]
+ for all $t = x_0 + \kappa|y| + i y \in \gamma_-$.
+ \item Along every vertical line $\mathrm{Re}(t) = N + \frac{1}{2}$ ($N \in \Z$), one has $|\sin(\pi t)| = \cosh(\pi \mathrm{Im}(t)) \ge \frac{1}{2} e^{\pi |\mathrm{Im}(t)|}$ and $|\cot(\pi t)| = |\tanh(\pi \mathrm{Im}(t))| \le 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $t = u + i y$ ($u, y \in \R$), the identity $|\sin(\pi t)|^2 = \sin^2(\pi u) + \sinh^2(\pi y)$ and $|\cos(\pi t)|^2 = \cos^2(\pi u) + \sinh^2(\pi y)$ hold everywhere. Along $\gamma_+$, either $|y| = \frac{1}{2}$ (so $|\sin(\pi t)| \ge \sinh(\pi/2) > 2$) or $u = x_0 \in \Z + \frac{1}{2}$ (so $|\sin(\pi t)| \ge 1$), which proves~(1). Part~(3) follows immediately from $\sin(\pi(N + \frac{1}{2} + i y)) = (-1)^N \cosh(\pi y)$ and $\cos(\pi(N + \frac{1}{2} + i y)) = (-1)^{N+1} i \sinh(\pi y)$.
+
+For~(2), consider $t = x_0 + \kappa|y| + i y \in \gamma_-$. Since $x_0 \in \Z + \frac{1}{2}$, whenever $|y| \le \frac{1}{4\kappa}$ we have $\dist(x_0 + \kappa|y|, \Z) \ge \frac{1}{4}$, so $|\sin(\pi(x_0 + \kappa|y|))| \ge \frac{1}{\sqrt{2}}$ and thus $|\sin(\pi t)| \ge \frac{1}{\sqrt{2}} \ge \frac{1}{\sqrt{2}} e^{-\pi/(4\kappa)} e^{\pi |y|}$. Whenever $|y| > \frac{1}{4\kappa}$, we have $|\sin(\pi t)| \ge \sinh(\pi |y|) \ge \frac{1}{2}(1 - e^{-\pi/(2\kappa)}) e^{\pi |y|}$. Combining both ranges yields $|\pi/\sin(\pi t)| \le K_0 e^{-\pi|y|}$ and $|\cot(\pi t)| = |\cos(\pi t)/\sin(\pi t)| \le \sqrt{1 + \sinh^2(\pi y)} / |\sin(\pi t)| \le K_0$ for a constant $K_0$ depending only on $\kappa$.
+\end{proof}
+
+We now establish the contour integral representation of $\mathcal{L}_q(P)$ for all integers $z \in \Z \setminus \{0, 1, 2\}$, including the boundary point $z = -1$.
+
+\begin{proposition}\label{prop:contour-rep}
+Assume the linear relation~\eqref{eq:lin-rel} holds for $z \in \Z \setminus \{0, 1, 2\}$ and $(a, b, d) \in \Z^3$. Then for every polynomial $P \in \Q[t]$ (in particular, for every monomial $P(t) = t^m$, which suffices for the Hankel matrix $H_q$):
+\begin{enumerate}
+ \item If $z \ge 3$, then $\mathcal{L}_q(P) = \int_{\gamma_+} P(t) W_q^+(t)\,dt$, where
+ \[
+ W_q^+(t) := \frac{1}{2\pi i} R_q(t) z^{-t} \left( (-b - d \log z)\pi \cot(\pi t) - d \frac{\pi^2}{\sin^2(\pi t)} \right).
+ \]
+ \item If $z = -m \le -1$ (including $z = -1$, where $m = 1$ and $\log m = 0$), then $\mathcal{L}_q(P) = \int_{\gamma_-} P(t) W_q^-(t)\,dt$, where
+ \[
+ W_q^-(t) := \frac{1}{2\pi i} R_q(t) m^{-t} \frac{\pi}{\sin(\pi t)} \Big( (-b - d \log m) - d \pi \cot(\pi t) \Big).
+ \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first treat any real parameter $w \in \R$ with $|w| > 1$, defining the absolutely convergent series
+\[
+ \mathcal{S}_w(P) := -b \sum_{k=1}^{\infty} (P R_q)(k) w^{-k} - d \sum_{k=1}^{\infty} (P R_q)'(k) w^{-k}.
+\]
+By Lemma~\ref{lem:partial-frac}(1), $R_q$ has double zeros at $1, \dots, B$, so both $(P R_q)(k)$ and $(P R_q)'(k)$ vanish for $1 \le k \le B$. Substituting~\eqref{eq:partial-frac} and its derivative $(P R_q)'(t) = Q_P'(t) - \sum_{k=0}^{A} c_k P(-k)/(t + k)^2$ into $\mathcal{S}_w(P)$, we interchange the finite sum over $0 \le k \le A$ with the absolutely convergent sum over $n \ge 1$. Using
+\[
+ \sum_{n=1}^{\infty} \frac{w^{-n}}{n + k} = w^k \Big( -\log(1 - w^{-1}) - H_k(w^{-1}) \Big), \qquad
+ \sum_{n=1}^{\infty} \frac{w^{-n}}{(n + k)^2} = w^k \Big( \Li_2(w^{-1}) - H_{k,2}(w^{-1}) \Big)
+\]
+together with~\eqref{eq:Tr-def}, we obtain
+\begin{align}\label{eq:Sw-expanded}
+ \mathcal{S}_w(P) &= \sum_{k=0}^{A} c_k P(-k) w^k \Big( b \log(1 - w^{-1}) + d \Li_2(w^{-1}) + b H_k(w^{-1}) - d H_{k,2}(w^{-1}) \Big) \nonumber \\
+ &\quad - b \sum_{r \ge 0} q_r T_r(w) - d \sum_{r \ge 1} r q_r T_{r-1}(w).
+\end{align}
+
+Set $f_w(t) := P(t) R_q(t) |w|^{-t}$, which is holomorphic on $\mathrm{Re}(t) > 0$. For each integer $N \ge B + 1$, let $\Gamma_N^+$ (when $w > 1$) or $\Gamma_N^-$ (when $w < -1$) be the closed positively oriented contour formed by truncating $\gamma_+$ or $\gamma_-$ at $\mathrm{Re}(t) = N + \frac{1}{2}$ and closing on the right by the vertical segment $\sigma_N$ along $\mathrm{Re}(t) = N + \frac{1}{2}$.
+\begin{itemize}
+ \item \emph{Case $w > 1$.} Along $\sigma_N$ ($|y| \le \frac{1}{2}$), Lemma~\ref{lem:trig-bounds}(3) gives uniform bounds on $|\cot(\pi t)|$ and $|\sin(\pi t)|^{-2}$, while $|P(t) R_q(t)| = O(N^{\deg P})$ and $|w|^{-\mathrm{Re}(t)} = w^{-(N+1/2)}$, so the integral along $\sigma_N$ vanishes as $N \to \infty$. Inside $\Gamma_N^+$, the only poles are at $t = k \in \{B + 1, \dots, N\}$, where
+ \begin{align*}
+ \Res_{t=k}\!\big(f_w(t)\pi\cot(\pi t)\big) &= f_w(k), \\
+ \Res_{t=k}\!\left(f_w(t)\frac{\pi^2}{\sin^2(\pi t)}\right) &= f_w'(k) = (P R_q)'(k) w^{-k} - (\log w)(P R_q)(k) w^{-k}.
+ \end{align*}
+ Hence the residue theorem and $N \to \infty$ give $\int_{\gamma_+} P(t) W_{q,w}^+(t)\,dt = \mathcal{S}_w(P)$. Setting $w = z \ge 3$ and substituting $b \log(1 - z^{-1}) + d \Li_2(z^{-1}) = -a$ from~\eqref{eq:lin-rel} into~\eqref{eq:Sw-expanded} establishes~(1).
+
+ \item \emph{Case $w = -x$ with $x > 1$.} Along $\sigma_N$ ($|y| \le (N + \frac{1}{2} - x_0)/\kappa$), Lemma~\ref{lem:trig-bounds}(3) gives $|\pi/\sin(\pi t)| \le 2\pi e^{-\pi |y|}$ and $|\cot(\pi t)| \le 1$, while $|x^{-t}| = x^{-(N+1/2)}$ and $|P(t) R_q(t)| \le C_P (N + |y|)^{\deg P}$. Integrating over $y \in \R$ bounds the closing integral by $O(N^{\deg P} x^{-N}) \to 0$ as $N \to \infty$. Inside $\Gamma_N^-$, at each integer $k \in \{B + 1, \dots, N\}$ we have $\frac{\pi}{\sin(\pi t)} = \frac{(-1)^k}{t - k} + O(t - k)$ and $\frac{\pi^2 \cos(\pi t)}{\sin^2(\pi t)} = \frac{d}{dt}\big(-\frac{\pi}{\sin(\pi t)}\big) = \frac{(-1)^k}{(t - k)^2} + O(1)$, so
+ \[
+ \Res_{t=k}\!\left(f_{-x}(t)\frac{\pi}{\sin(\pi t)}\right) = (-1)^k f_{-x}(k), \qquad
+ \Res_{t=k}\!\left(f_{-x}(t)\frac{\pi^2 \cos(\pi t)}{\sin^2(\pi t)}\right) = (-1)^k f_{-x}'(k).
+ \]
+ The residue theorem and $N \to \infty$ therefore yield, for every $x > 1$,
+ \begin{equation}\label{eq:bent-x}
+ \int_{\gamma_-} P(t) \frac{1}{2\pi i} R_q(t) x^{-t} \frac{\pi}{\sin(\pi t)} \Big( (-b - d \log x) - d \pi \cot(\pi t) \Big)\,dt = \mathcal{S}_{-x}(P).
+ \end{equation}
+ Setting $x = m \ge 2$ and applying~\eqref{eq:lin-rel} proves~(2) for all $z \le -2$.
+\end{itemize}
+
+To cover the boundary point $z = -1$, let $x \to 1^+$ in~\eqref{eq:bent-x}. For every $t = x_0 + \kappa|y| + i y \in \gamma_-$ and every $x \in [1, 2]$, we have $\mathrm{Re}(t) \ge x_0 > 0$, so $|x^{-t}| = x^{-\mathrm{Re}(t)} \le 1$, while Lemma~\ref{lem:trig-bounds}(2) supplies $|\pi/\sin(\pi t)| \le K_0 e^{-\pi |y|}$ and $|\cot(\pi t)| \le K_0$. Since $|P(t) R_q(t)|$ grows at most polynomially in $|y|$ along $\gamma_-$ and $|\log x| \le \log 2$, the integrand of~\eqref{eq:bent-x} is dominated uniformly in $x \in [1, 2]$ by an integrable function $C_P' (1 + |y|)^{\deg P} e^{-\pi |y|}$ on $\R$. By the dominated convergence theorem, the left-hand side of~\eqref{eq:bent-x} converges as $x \to 1^+$ to $\int_{\gamma_-} P(t) W_q^-(t)\,dt$ (with $m = 1$ and $\log m = 0$). On the right-hand side~\eqref{eq:Sw-expanded}, we have $\log(1 + x^{-1}) \to \log 2$, $\Li_2(-x^{-1}) \to \Li_2(-1) = -\pi^2/12$, and $T_r(-x) \to T_r(-1)$ for each $r \ge 0$ by Lemma~\ref{lem:Tr-rational}. Substituting~\eqref{eq:lin-rel} at $z = -1$ gives $\lim_{x \to 1^+} \mathcal{S}_{-x}(P) = \mathcal{L}_q(P)$, which proves~(2).
+\end{proof}
+
+\begin{remark}\label{rem:no-Pprime}
+Notice that the contour integrands $P(t) W_q^\pm(t)$ in Proposition~\ref{prop:contour-rep} contain no derivative $P'(t)$, even though $\mathcal{S}_w(P)$ involves $(P R_q)'(k)$. This occurs because the residue of $f_w(t) \pi^2 / \sin^2(\pi t)$ (or $f_{-x}(t) \pi^2 \cos(\pi t)/\sin^2(\pi t)$) differentiates the entire product $P(t) R_q(t) |w|^{-t}$ automatically, allowing $H_q = (\mathcal{L}_q(t^{i+j}))_{0 \le i,j < C}$ to be written as a pure Hankel moment matrix to which Heine's determinant identity applies directly in Section~\ref{sec:analytic}.
+\end{remark}
+
+%==============================================================================
+\section{Nonvanishing of the Hankel Determinants}\label{sec:nonvanishing}
+%==============================================================================
+
+To derive a contradiction from the smallness of $|J_q|$, we must first ensure that $J_q \neq 0$ for all sufficiently large primes $q$. Unlike Hankel matrices of positive real measures, the matrix $H_q = H_{\mathrm{pole}} + H_{\mathrm{poly}}$ in~\eqref{eq:Hq-decomp} is neither positive definite (even for $z \ge 3$, because of the second-order pole term in $W_q^+$) nor a pure Gram matrix (because $H_{\mathrm{poly}} \neq 0$). Proving $\det H_q \neq 0$ therefore requires an arithmetic mechanism that controls both $H_{\mathrm{pole}}$ and $H_{\mathrm{poly}}$ simultaneously.
+
+Our argument exploits a $q$-adic separation between the two summands of $H_q$ at the $8:1:5$ parameters~\eqref{eq:params}. We show in Lemma~\ref{lem:Hpoly-vq} that every entry of $H_{\mathrm{poly}}$ is divisible by $q^4$. In Lemma~\ref{lem:wk-qadic}, we expand the pole weights $w_{mq+r}$ across the three residue-class regimes modulo $q$ using Fermat's Little Theorem and Lucas's theorem. When we expand $\det(H_{\mathrm{pole}} + H_{\mathrm{poly}})$ via Laplace's theorem and the Cauchy--Binet formula, Schur polynomial integrality attaches an incremental Vandermonde valuation $+2j$ to the $j$-th selected pole in each residue class. There are precisely $C = \frac{5q+1}{2}$ marginal pole valuations that are at most~$3$, while every remaining pole marginal and every row/column of $H_{\mathrm{poly}}$ contributes at least~$4$. Consequently, $H_{\mathrm{poly}}$ drops out of the leading $q$-adic coefficient of $\det H_q$, which factors across residue classes modulo $q$ into four integer polynomials $P_0, P_1, P_2, P_3$. Lemma~\ref{lem:P-nonvanishing} shows that none of these four polynomials has an integer root, Lemma~\ref{lem:class-identities} establishes the algebraic class-sum identities, and Proposition~\ref{prop:q-adic-nonvanishing} combines these ingredients to prove $v_q(\det H_q) = \frac{7(q-1)}{2}$ for all primes $q > Q_0(z, d)$.
+
+Define the four integer polynomials
+\begin{align}
+ P_0(z) &:= 4z + 1, \qquad P_1(z) := 36z^2 + 9z + 4, \label{eq:P01} \\
+ P_2(z) &:= 1296z^3 - 1656z^2 + 621z + 23, \label{eq:P2} \\
+ P_3(z) &:= 20736z^6 - 108864z^5 + 132912z^4 - 21132z^3 - 22568z^2 - 743z - 216. \label{eq:P3}
+\end{align}
+
+\begin{lemma}\label{lem:P-nonvanishing}
+None of the four polynomials $P_0, P_1, P_2, P_3$ vanishes at any integer $z \in \Z$. In particular, at $z = -1$ we have
+\[
+ P_0(-1) = -3, \qquad P_1(-1) = 31, \qquad P_2(-1) = -3\,550, \qquad P_3(-1) = 261\,603.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $z \in \Z$. Then $P_0(z) = 4z + 1 \equiv 1 \pmod 4$, so $P_0(z) \neq 0$; completing the square gives $P_1(z) = 36\big(z + \frac{1}{8}\big)^2 + \frac{55}{16} > 0$, so $P_1(z) \neq 0$; and reducing modulo~$3$ gives $P_2(z) \equiv 23 \equiv 2 \pmod 3$, so $P_2(z) \neq 0$.
+
+For $P_3(z)$, any integer root must divide the constant term $-216 = -2^3 \cdot 3^3$. Modulo~$2$, $P_3(z) \equiv z \pmod 2$, so any integer root is even. Writing $z = 2k$ ($k \in \Z$) gives
+\[
+ P_3(2k) \equiv -743(2k) - 216 \equiv 2k \pmod 4,
+\]
+so $2 \mid k$ and hence $4 \mid z$. For $|z| \ge 8$, the leading term strictly dominates the sum of the remaining terms: at $|z| = 8$, we have $20736 \cdot 8^6 = 5\,435\,817\,984$, whereas
+\[
+ 108864 \cdot 8^5 + 132912 \cdot 8^4 + 21132 \cdot 8^3 + 22568 \cdot 8^2 + 743 \cdot 8 + 216 = 4\,123\,933\,200 < 5\,435\,817\,984.
+\]
+Since dividing both sides by $|z|^6$ makes the right-hand side strictly decreasing for $|z| \ge 8$, $P_3(z)$ has no integer root with $|z| \ge 8$. The only remaining multiples of $4$ dividing $216$ are $z = \pm 4$, where direct evaluation gives $P_3(-4) = 231\,430\,980 \neq 0$ and $P_3(4) = 5\,766\,668 \neq 0$. Direct substitution at $z = -1$ yields the four stated values.
+\end{proof}
+
+Motivated by Lemma~\ref{lem:P-nonvanishing}, we set
+\begin{equation}\label{eq:Q0-def}
+ Q_0(z, d) := \max\!\Big( 7,\, |d|,\, |z|,\, |z - 1|,\, |P_0(z)|,\, P_1(z),\, |P_2(z)|,\, |P_3(z)| \Big).
+\end{equation}
+For any prime $q > Q_0(z, d)$, we have $q \ge 11$ and $2, 3, d, z, z - 1 \in \Z_q^\times$. We next establish the $q$-adic divisibility of the polynomial-tail matrix $H_{\mathrm{poly}}$.
+
+\begin{lemma}\label{lem:Hpoly-vq}
+For every prime $q > Q_0(z, d)$ and all $0 \le i, j < C$,
+\begin{equation}\label{eq:Hpoly-vq}
+ v_q\!\big((H_{\mathrm{poly}})_{i,j}\big) \ge 4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $R_q(t) = \frac{A!}{B!^2} \widetilde{R}_q(t)$ with $\widetilde{R}_q(t) = \frac{(t - B)_B^2}{(t)_{A+1}}$. Because $(t)_{A+1} \in \Z[t]$ is monic, Euclidean division of $t^m (t - B)_B^2 \in \Z[t]$ by $(t)_{A+1}$ yields a quotient $\widetilde{Q}_m(t) \in \Z[t]$ for every integer $m \ge 0$. Hence the polynomial quotient of $t^m R_q(t)$ satisfies $Q_{t^m}(t) = \frac{A!}{B!^2} \widetilde{Q}_m(t) \in \frac{A!}{B!^2} \Z[t]$. By Lemma~\ref{lem:Tr-rational} and $z - 1 \in \Z_q^\times$, we have $T_r(z) \in \Z[(z - 1)^{-1}] \subset \Z_q$ for all $r \ge 0$. Since $q > 7 > 4$ and $B = \frac{q-1}{2} < q$, Legendre's formula gives $v_q(A!) = v_q((4q)!) = 4$ and $v_q(B!) = 0$. By~\eqref{eq:Lq-poly}, every entry $(H_{\mathrm{poly}})_{i,j} = \mathcal{L}_q^{\mathrm{poly}}(t^{i+j})$ therefore has $q$-adic valuation at least $v_q(A!) - 2 v_q(B!) = 4$.
+\end{proof}
+
+We now compute the leading $q$-adic expansions of the pole weights $w_k$ ($0 \le k \le 4q$) across all residue classes modulo $q$. For $m \in \{1, 2, 3, 4\}$, define the truncated reciprocal-square sums
+\[
+ h_m(z) := \sum_{\ell=1}^{m} \frac{z^{-\ell}}{\ell^2},
+\]
+and set
+\begin{align*}
+ \beta_m(z) &:= (-1)^m \binom{4}{m} z^m h_m(z) && (1 \le m \le 4), \\
+ \alpha_m(z) &:= (-1)^m \binom{3}{m} (m + 1)^2 z^m h_m(z) && (1 \le m \le 3).
+\end{align*}
+Specifically, $h_1(z) = z^{-1}$, $h_2(z) = \frac{P_0(z)}{4z^2}$, and $h_3(z) = \frac{P_1(z)}{36z^3}$, so $v_q(h_m(z)) = 0$ for $m \in \{1, 2, 3\}$ whenever $q > Q_0(z, d)$, while $v_q(h_4(z)) \ge 0$.
+
+\begin{lemma}\label{lem:wk-qadic}
+Let $q > Q_0(z, d)$ be a prime, and write $k = m q + r$ with $0 \le r \le q - 1$ and $0 \le k \le 4q$.
+\begin{enumerate}
+ \item For $r = 0$: $v_q(w_0) \ge 0$, and for $1 \le m \le 4$,
+ \[
+ w_{mq} = -d q^{-2} \beta_m(z) + O(q^{-1}),
+ \]
+ so $v_q(w_{mq}) = -2$ for $m \in \{1, 2, 3\}$ and $v_q(w_{4q}) \ge -2$.
+ \item For $1 \le r \le \frac{q-1}{2}$: $v_q(w_r) \ge 1$, and for $1 \le m \le 3$,
+ \[
+ w_{mq+r} = q^{-1} u_r (-1)^m \binom{3}{m} z^m h_m(z) + O(1), \qquad u_r := 4 d r^{-1} z^r \binom{r + B}{B}^2 \in \Z_q^\times,
+ \]
+ so $v_q(w_{mq+r}) = -1$ for $1 \le m \le 3$.
+ \item For $\frac{q+1}{2} \le r \le q - 1$: $v_q(w_r) \ge 3$, and for $1 \le m \le 3$, there exists a unit $\gamma_r \in \Z_q^\times$ independent of $m$ such that
+ \[
+ w_{mq+r} = q \widetilde{u}_r \alpha_m(z) + O(q^2), \qquad \widetilde{u}_r := 4 d r^{-1} z^r \gamma_r^2 \in \Z_q^\times,
+ \]
+ so $v_q(w_{mq+r}) = 1$ for $1 \le m \le 3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $m = 0$, the sums $H_r(z^{-1})$ and $H_{r,2}(z^{-1})$ have denominators dividing $r!^2$, which is coprime to $q$, and $z \in \Z_q^\times$, so $v_q(w_r) \ge v_q(c_r)$. For $m \in \{1, 2, 3, 4\}$, the only terms in $H_{mq+r,2}(z^{-1}) = \sum_{j=1}^{mq+r} z^{-j}/j^2$ with negative $q$-adic valuation occur at $j = \ell q$ ($1 \le \ell \le m$), while $v_q(H_{mq+r}(z^{-1})) \ge -1$. Since $z^q \equiv z \pmod q$ by Fermat's Little Theorem, we have
+\[
+ -a + b H_{mq+r}(z^{-1}) - d H_{mq+r,2}(z^{-1}) = -d q^{-2} h_m(z) + O(q^{-1}),
+\]
+and $z^{mq+r} = (z^q)^m z^r \equiv z^m z^r \pmod q$. We now evaluate $c_{mq+r} = (-1)^{mq+r} \binom{4q}{mq+r} \binom{mq+r+B}{B}^2$ in each regime using Lucas's theorem:
+\begin{enumerate}
+ \item For $r = 0$, $c_0 = 1$ gives $v_q(w_0) \ge 0$. For $1 \le m \le 4$, $\binom{4q}{mq} \equiv \binom{4}{m} \pmod q$ and $\binom{mq+B}{B} \equiv \binom{B}{B} = 1 \pmod q$. Since $q$ is odd, $(-1)^{mq} = (-1)^m$, yielding $w_{mq} = -d q^{-2} \beta_m(z) + O(q^{-1})$.
+
+ \item For $1 \le r \le \frac{q-1}{2}$, we have $r + B \le q - 1$, so $\binom{r+B}{B} \in \Z_q^\times$. For $m = 0$, $\binom{4q}{r} = \frac{4q}{r}\binom{4q-1}{r-1}$ has valuation~$1$, so $v_q(w_r) \ge 1$. For $1 \le m \le 3$, Lucas's theorem gives
+ \[
+ \binom{4q}{mq+r} = \frac{4q}{mq+r}\binom{3q+(q-1)}{mq+(r-1)} \equiv q \cdot \frac{4}{r}\binom{3}{m}\binom{q-1}{r-1} \equiv q \cdot \frac{4}{r}(-1)^{r-1}\binom{3}{m} \pmod{q^2},
+ \]
+ and $\binom{mq+r+B}{B} \equiv \binom{r+B}{B} \pmod q$. Since $(-1)^{mq+r}(-1)^{r-1} = -(-1)^m$, the minus sign cancels $-d$ and yields~(2).
+
+ \item For $\frac{q+1}{2} \le r \le q - 1$, write $r + B = q + s$ with $0 \le s < B = \frac{q-1}{2}$. Then
+ \[
+ \binom{mq+r+B}{B} = \binom{(m+1)q + s}{B} = \frac{(m+1)q}{B!} \prod_{j=1}^{s} \big((m+1)q + j\big) \prod_{j=1}^{B-1-s} \big((m+1)q - j\big).
+ \]
+ Modulo $q^2$, this equals $(m+1) q \gamma_r$, where $\gamma_r := \frac{s! (-1)^{B-1-s} (B-1-s)!}{B!} \in \Z_q^\times$ is independent of $m$. Hence $\binom{mq+r+B}{B}^2 \equiv (m+1)^2 q^2 \gamma_r^2 \pmod{q^3}$. For $m = 0$, this gives $v_q(c_r) = 1 + 2 = 3$ and $v_q(w_r) \ge 3$. For $1 \le m \le 3$, combining with the congruence for $\binom{4q}{mq+r}$ yields~(3). \qedhere
+\end{enumerate}
+\end{proof}
+
+The leading $q$-adic coefficient of $\det H_q$ will involve two finite weighted Vandermonde sums over $\alpha_m(z)$ and $\beta_m(z)$. We evaluate both sums in closed form in the next lemma.
+
+\begin{lemma}\label{lem:class-identities}
+In the polynomial ring $\Q[z]$, the following two identities hold:
+\begin{align}
+ \sum_{1 \le m_1 < m_2 \le 3} \alpha_{m_1}(z) \alpha_{m_2}(z) (m_2 - m_1)^2 &= -\frac{P_2(z)}{3}, \label{eq:alpha-id} \\
+ \sum_{1 \le m_1 < m_2 < m_3 \le 4} \beta_{m_1}(z) \beta_{m_2}(z) \beta_{m_3}(z) \big((m_2 - m_1)(m_3 - m_1)(m_3 - m_2)\big)^2 &= -\frac{P_3(z)}{216}. \label{eq:beta-id}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We have $z h_1(z) = 1$, $z^2 h_2(z) = z + \frac{1}{4}$, $z^3 h_3(z) = z^2 + \frac{1}{4}z + \frac{1}{9}$, and $z^4 h_4(z) = z^3 + \frac{1}{4}z^2 + \frac{1}{9}z + \frac{1}{16}$. Substituting these into $\alpha_m(z)$ gives
+\[
+ \alpha_1(z) = -12, \qquad \alpha_2(z) = 27\left(z + \frac{1}{4}\right), \qquad \alpha_3(z) = -16\left(z^2 + \frac{1}{4}z + \frac{1}{9}\right).
+\]
+Hence the left-hand side of~\eqref{eq:alpha-id} equals
+\begin{align*}
+ &\alpha_1 \alpha_2 \cdot 1^2 + \alpha_1 \alpha_3 \cdot 2^2 + \alpha_2 \alpha_3 \cdot 1^2 \\
+ &\quad = -324\left(z + \frac{1}{4}\right) + 768\left(z^2 + \frac{1}{4}z + \frac{1}{9}\right) - 432\left(z + \frac{1}{4}\right)\left(z^2 + \frac{1}{4}z + \frac{1}{9}\right) \\
+ &\quad = -432 z^3 + 552 z^2 - 207 z - \frac{23}{3} = -\frac{1296 z^3 - 1656 z^2 + 621 z + 23}{3} = -\frac{P_2(z)}{3}.
+\end{align*}
+Similarly, substituting into $\beta_m(z)$ gives
+\[
+ \beta_1(z) = -4, \quad \beta_2(z) = 6\left(z + \frac{1}{4}\right), \quad \beta_3(z) = -4\left(z^2 + \frac{1}{4}z + \frac{1}{9}\right), \quad \beta_4(z) = z^3 + \frac{1}{4}z^2 + \frac{1}{9}z + \frac{1}{16}.
+\]
+The four triples $(m_1, m_2, m_3) \in \{(1,2,3), (1,2,4), (1,3,4), (2,3,4)\}$ carry squared Vandermonde weights $4, 36, 36, 4$, respectively. Summing the four products directly gives
+\begin{align*}
+ &4 \beta_1 \beta_2 \beta_3 + 36 \beta_1 \beta_2 \beta_4 + 36 \beta_1 \beta_3 \beta_4 + 4 \beta_2 \beta_3 \beta_4 \\
+ &\qquad = -\frac{20736 z^6 - 108864 z^5 + 132912 z^4 - 21132 z^3 - 22568 z^2 - 743 z - 216}{216},
+\end{align*}
+which equals $-P_3(z)/216$.
+\end{proof}
+
+We now assemble Lemmas~\ref{lem:P-nonvanishing}--\ref{lem:class-identities} to determine the $q$-adic valuation of $\det H_q$ and deduce the nonvanishing of $J_q$.
+
+\begin{proposition}\label{prop:q-adic-nonvanishing}
+Let $z \in \Z \setminus \{0, 1, 2\}$ and $(a, b, d) \in \Z^3$ with $d \neq 0$. For every prime $q > Q_0(z, d)$ with parameters $(A, B, C) = \big(4q, \frac{q-1}{2}, \frac{5q+1}{2}\big)$, we have
+\[
+ v_q(\det H_q) = \frac{7(q - 1)}{2}.
+\]
+In particular, $\det H_q \neq 0$ and $J_q \neq 0$.
+\end{proposition}
+
+\begin{proof}
+Write $H_{\mathrm{pole}} = V W V^{\mathsf{T}}$, where $V$ is the $C \times (A + 1)$ Vandermonde matrix with columns $v_k = (1, -k, \dots, (-k)^{C-1})^{\mathsf{T}}$ and $W = \operatorname{diag}(w_0, \dots, w_A)$. Expanding $\det(H_{\mathrm{pole}} + H_{\mathrm{poly}})$ by Laplace's theorem over complementary minors and applying the Cauchy--Binet formula to each $s \times s$ minor of $V W V^{\mathsf{T}}$ yields
+\begin{equation}\label{eq:LCB}
+ \det H_q = \sum_{s=0}^{C} \sum_{\substack{I, J \subset \{0, \dots, C-1\} \\ |I| = |J| = s}} \sgn(I, J) \det\!\big((H_{\mathrm{poly}})_{I^c, J^c}\big) \sum_{\substack{S \subset \{0, \dots, A\} \\ |S| = s}} \left(\prod_{k \in S} w_k\right) \det(V_{I, S}) \det(V_{J, S}),
+\end{equation}
+where $V_{I, S}$ is the $s \times s$ submatrix of $V$ with row indices $I$ and column indices $S$. For any subset $S \subset \{0, \dots, A\}$ of size $s$, $\det(V_{I, S}) = s_{\lambda(I)}(\{-k\}_{k \in S}) \Delta(S)$, where $\Delta(S) := \prod_{k < k' \in S} (k - k')$ and $s_{\lambda(I)}$ is a Schur polynomial with integer coefficients. Consequently,
+\[
+ v_q\!\big(\det(V_{I, S}) \det(V_{J, S})\big) \ge 2 v_q(\Delta(S)) = 2 \sum_{r=0}^{q-1} \binom{m_r}{2}, \qquad m_r := |S \cap (r + q\Z)|.
+\]
+Ordering the elements of each residue class $r + q\Z$ in $\{0, \dots, A\}$ by nondecreasing $q$-adic valuation of $w_k$, the $j$-th selected element ($j \ge 0$) in class $r$ incurs a marginal Vandermonde increment $+2j$. By Lemmas~\ref{lem:Hpoly-vq} and~\ref{lem:wk-qadic}, the sorted marginal $q$-adic valuations satisfy:
+\begin{itemize}
+ \item for $r = 0$: $\ge \{-2, 0, 2, 4, 8\}$ (with equality on the first three, and $\ge 4$ on the fourth even if $v_q(h_4(z)) \ge 1$);
+ \item for each of the $\frac{q-1}{2}$ classes $1 \le r \le \frac{q-1}{2}$: $\{-1, 1, 3, \ge 7\}$;
+ \item for each of the $\frac{q-1}{2}$ classes $\frac{q+1}{2} \le r \le q - 1$: $\{1, 3, 5, \ge 9\}$;
+ \item for each row/column taken from $H_{\mathrm{poly}}$: $\ge 4$.
+\end{itemize}
+The total number of marginal valuations that are at most~$3$ is
+\[
+ 3 + 3 \cdot \frac{q - 1}{2} + 2 \cdot \frac{q - 1}{2} = \frac{5q + 1}{2} = C,
+\]
+and their sum is $(-2 + 0 + 2) + \frac{q-1}{2}(-1 + 1 + 3) + \frac{q-1}{2}(1 + 3) = \frac{7(q-1)}{2}$, while every remaining marginal valuation is at least~$4$. Therefore, every term in~\eqref{eq:LCB} with $s < C$ (every term involving $H_{\mathrm{poly}}$) has $q$-adic valuation at least $\frac{7(q-1)}{2} + 1$.
+
+Among the $s = C$ terms (where $I = J = \{0, \dots, C-1\}$, $\sgn(I, J) = 1$, and $\det(V_{I,S})\det(V_{J,S}) = \Delta(S)^2$), a subset $S$ can achieve valuation $\frac{7(q-1)}{2}$ only if it selects three elements of $\{q, 2q, 3q, 4q\}$ for $r = 0$ ($m_0 = 3$), all three of $\{q+r, 2q+r, 3q+r\}$ for each $1 \le r \le \frac{q-1}{2}$ ($m_r = 3$), and two of $\{q+r, 2q+r, 3q+r\}$ for each $\frac{q+1}{2} \le r \le q - 1$ ($m_r = 2$). For every such minimizing subset $S$, the class multiplicities $m_r$ are uniquely fixed, so the cross-class product in $\Delta(S)^2$ is congruent modulo $q$ to the single common unit
+\[
+ U_q := \prod_{0 \le r < r' \le q - 1} (r - r')^{2 m_r m_{r'}} \in \Z_q^\times,
+\]
+independent of $S$. Summing $\big(\prod_{k \in S} w_k\big) \Delta(S)^2$ over all minimizing subsets $S$ therefore factors across residue classes modulo $q$:
+\begin{align*}
+ q^{-\frac{7(q-1)}{2}} \det H_q &\equiv U_q \cdot (-d)^3 \left( -\frac{P_3(z)}{216} \right) \cdot \prod_{r=1}^{(q-1)/2} \left( 4 u_r^3 \prod_{m=1}^{3} (-1)^m \binom{3}{m} z^m h_m(z) \right) \\
+ &\quad \cdot \prod_{r=(q+1)/2}^{q-1} \left( \widetilde{u}_r^2 \left(-\frac{P_2(z)}{3}\right) \right) \pmod q,
+\end{align*}
+where we substituted Lemma~\ref{lem:class-identities} (noting that~\eqref{eq:beta-id} remains valid modulo $q$ even when $\beta_4(z) \equiv 0 \pmod q$) and used the intra-class factor $((2-1)(3-1)(3-2))^2 = 4$ for $1 \le r \le \frac{q-1}{2}$. Because $q > Q_0(z, d)$ and none of $P_0(z), P_1(z), P_2(z), P_3(z)$ vanishes (Lemma~\ref{lem:P-nonvanishing}), every factor on the right-hand side is a $q$-adic unit. Hence $v_q(\det H_q) = \frac{7(q-1)}{2}$, so $\det H_q \neq 0$ and $J_q \neq 0$.
+\end{proof}
+
+\begin{example}\label{ex:q7}
+At $z = -1$, $(a, b, d) = (1, 2, 1)$, and $q = 7$, we have $(A, B, C) = (28, 3, 18)$. Although $7 < Q_0(-1, 1) = 261\,603$, none of $P_0(-1) = -3$, $P_1(-1) = 31$, $P_2(-1) = -3\,550 \equiv -1 \pmod 7$, or $P_3(-1) = 261\,603 \equiv 6 \pmod 7$ is divisible by~$7$. Direct evaluation of the $18 \times 18$ rational matrix $H_7$ yields $\min_{i,j} v_7((H_{\mathrm{poly}})_{i,j}) = 4$ and $v_7(\det H_7) = 21 = \frac{7(7-1)}{2}$. By contrast, at $z = 3$ and $q = 5$ (where $P_1(3) = 355 \equiv 0 \pmod 5$), the $13 \times 13$ matrix $H_5$ has $v_5(\det H_5) = 16 > 14$, illustrating why prime divisors of $P_0, P_1, P_2, P_3$ are excluded in~\eqref{eq:Q0-def}.
+\end{example}
+
+%==============================================================================
+\section{Local $p$-adic Estimates for $J_q$}\label{sec:local-padic}
+%==============================================================================
+
+Proposition~\ref{prop:q-adic-nonvanishing} guarantees that the rational number $J_q$ is nonzero for every prime $q > Q_0(z, d)$. To compare $|J_q|$ against $1$, we must multiply $J_q$ by a positive integer $M_q$ clearing its denominators at every rational prime $p$. Estimating $v_p(J_q) = v_p(\det H_q) - v_p(\prod_{i=0}^{C-1} i!^2)$ directly from the monomial-basis matrix $H_q$ is well suited to primes $p > A$ and to medium primes $p \in (\sqrt{2C}, A]$ coprime to $z(z-1)$, where Kummer's theorem and Schur polynomial integrality apply. At small primes $p \le \sqrt{2C}$ and at primes dividing $z - 1$, however, the monomial basis obscures both the normalization factor $\prod_{i=0}^{C-1} i!^2$ and the graded $(z-1)$-adic structure of $H_{\mathrm{poly}}$.
+
+To handle all primes, we introduce the binomial-basis matrix $E_q := U H_q U^{\mathsf{T}}$, where $U \in \mathrm{GL}_C(\Q)$ is the lower-triangular change-of-basis matrix from $\{1, t, \dots, t^{C-1}\}$ to $\big\{\binom{t}{0}, \binom{t}{1}, \dots, \binom{t}{C-1}\big\}$. Since the diagonal entries of $U$ are $1/i!$, we have
+\[
+ E_q[i, j] = \mathcal{L}_q\!\left(\binom{t}{i}\binom{t}{j}\right) \qquad (0 \le i, j < C), \qquad \det E_q = \frac{\det H_q}{\prod_{i=0}^{C-1} i!^2} = J_q,
+\]
+with the corresponding decomposition $E_q = E_{\mathrm{pole}} + E_{\mathrm{poly}}$. In Lemma~\ref{lem:binom-quot} we show that the binomial-basis polynomial quotients $Q_{i,j}(t)$ and their derivatives become integer-valued upon multiplying by $d_{2C-2}$ and $d_{2C-2}^2$. Lemma~\ref{lem:entry-vp} translates this into entrywise $p$-adic lower bounds on $E_{\mathrm{pole}}$ and $E_{\mathrm{poly}}$. Proposition~\ref{prop:small-primes} then uses symmetric $(z-1)$-adic diagonal scaling on $E_q$ (together with a switch back to $H_q$ for $p > A$) to bound $v_p(J_q)$ for $p \mid (z-1)$, $p \mid z$, $p \le \sqrt{2C}$, and $p > A$. Finally, Proposition~\ref{prop:scb} establishes the Schur--Cauchy--Binet valuation lower bound for primes $p \in (\sqrt{2C}, A]$ coprime to $z(z-1)$.
+
+\begin{lemma}\label{lem:binom-quot}
+For $0 \le i, j < C$, let $Q_{i,j}(t) \in \Q[t]$ be the polynomial quotient of $\binom{t}{i}\binom{t}{j} R_q(t)$ in~\eqref{eq:partial-frac}. Then $Q_{i,j} \equiv 0$ for $i + j \le 3q + 1$, $\deg Q_{i,j} \le \max(0, i + j - 3q - 2)$, and both $d_{2C-2} Q_{i,j}(t)$ and $d_{2C-2}^2 Q_{i,j}'(t)$ are integer-valued polynomials (that is, $\Z$-linear combinations of $\binom{t-1}{s}$ for $0 \le s \le \deg Q_{i,j}$).
+\end{lemma}
+
+\begin{proof}
+Set $F(t) := \binom{t}{i}\binom{t}{j}$, which is an integer-valued polynomial of degree $i + j \le 2C - 2$. By Lemma~\ref{lem:partial-frac}(2), $Q_{i,j} \equiv 0$ for $i + j \le 3q + 1$ and $\deg Q_{i,j} \le \max(0, i + j - 3q - 2)$, with
+\[
+ Q_{i,j}(t) = \sum_{k=0}^{A} c_k \frac{F(t) - F(-k)}{t + k}.
+\]
+For each fixed $0 \le k \le A$, the shifted polynomial $F(t)$ is integer-valued of degree $i + j$, so it expands uniquely in the shifted binomial basis as $F(t) = \sum_{m=0}^{i+j} \beta_{k,m} \binom{t+k}{m}$ with $\beta_{k,m} \in \Z$ and $\beta_{k,0} = F(-k)$. Using $\frac{1}{t+k}\binom{t+k}{m} = \frac{1}{m}\binom{t+k-1}{m-1}$ for $m \ge 1$ and observing that $1 \le m \le i + j \le 2C - 2$ divides $d_{2C-2}$, we see that $d_{2C-2} Q_{i,j}(t)$ is a $\Z$-linear combination of $\binom{t+k-1}{m-1}$. By Vandermonde's identity $\binom{t+k-1}{m-1} = \sum_{s=0}^{m-1} \binom{k}{m-1-s}\binom{t-1}{s}$, it follows that $d_{2C-2} Q_{i,j}(t)$ is a $\Z$-linear combination of $\binom{t-1}{s}$ ($0 \le s \le \deg Q_{i,j}$).
+
+To bound the derivative $Q_{i,j}'(t)$, differentiate the formal power series $(1 + x)^{t-1} = \sum_{s=0}^{\infty} \binom{t-1}{s} x^s$ with respect to $t$:
+\[
+ \sum_{s=0}^{\infty} \frac{d}{dt}\binom{t-1}{s} x^s = \log(1 + x)(1 + x)^{t-1} = \left(\sum_{v=1}^{\infty} \frac{(-1)^{v-1}}{v} x^v\right)\left(\sum_{u=0}^{\infty} \binom{t-1}{u} x^u\right).
+\]
+Equating coefficients of $x^s$ yields $\frac{d}{dt}\binom{t-1}{s} = \sum_{u=0}^{s-1} \frac{(-1)^{s-1-u}}{s - u}\binom{t-1}{u}$. Because $1 \le s - u \le \deg Q_{i,j} \le 2C - 2$, multiplying by a second factor of $d_{2C-2}$ clears every denominator $s - u$, proving that $d_{2C-2}^2 Q_{i,j}'(t)$ is likewise a $\Z$-linear combination of $\binom{t-1}{u}$.
+\end{proof}
+
+We now convert Lemma~\ref{lem:binom-quot} into entrywise $p$-adic bounds on $E_{\mathrm{pole}}$ and $E_{\mathrm{poly}}$.
+
+\begin{lemma}\label{lem:entry-vp}
+For every prime $p$ and all $0 \le i, j < C$,
+\begin{align}
+ v_p\!\big(E_{\mathrm{pole}}[i, j]\big) &\ge -2 \lfloor \log_p(2C) \rfloor, \label{eq:Epole-vp} \\
+ v_p\!\big(E_{\mathrm{poly}}[i, j]\big) &\ge -\max\!\big(0, i + j - (3q + 1)\big) v_p(z - 1) - 2 \lfloor \log_p(2C) \rfloor. \label{eq:Epoly-vp}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In $E_{\mathrm{pole}}[i, j] = \sum_{k=0}^{A} c_k \binom{-k}{i}\binom{-k}{j} z^k (-a + b H_k(z^{-1}) - d H_{k,2}(z^{-1}))$, the binomial coefficients $\binom{-k}{i}, \binom{-k}{j}$ are integers, and $z^k H_k(z^{-1}) = \sum_{r=1}^{k} z^{k-r}/r$ and $z^k H_{k,2}(z^{-1}) = \sum_{r=1}^{k} z^{k-r}/r^2$ contain no negative powers of $z$. Since $k \le A = 4q < 5q + 1 = 2C$, every denominator $r^2$ has $v_p(r^2) \le 2\lfloor \log_p(A) \rfloor \le 2\lfloor \log_p(2C) \rfloor$, proving~\eqref{eq:Epole-vp}.
+
+For $E_{\mathrm{poly}}[i, j]$, if $i + j \le 3q + 1$ then $Q_{i,j} \equiv 0$ and $E_{\mathrm{poly}}[i, j] = 0$. Suppose $i + j \ge 3q + 2$ and set $D_{i,j} := i + j - 3q - 2$. By Lemma~\ref{lem:binom-quot},
+\[
+ d_{2C-2} Q_{i,j}(t) = \sum_{r=0}^{D_{i,j}} \alpha_r \binom{t - 1}{r}, \qquad
+ d_{2C-2}^2 Q_{i,j}'(t) = \sum_{r=0}^{D_{i,j}-1} \alpha_r' \binom{t - 1}{r}
+\]
+with $\alpha_r, \alpha_r' \in \Z$. For $|w| > 1$ and $r \ge 0$, the negative binomial series gives $\sum_{k=1}^{\infty} \binom{k-1}{r} w^{-k} = (w - 1)^{-(r+1)}$. By analytic continuation (Lemma~\ref{lem:Tr-rational}), the linear functional $t^s \mapsto T_s(z)$ maps $\binom{t-1}{r}$ to $(z - 1)^{-(r+1)}$ for every $z \in \Z \setminus \{0, 1, 2\}$, including $z = -1$. Because $v_p(d_{2C-2}^2) = 2\lfloor \log_p(2C - 2) \rfloor \le 2\lfloor \log_p(2C) \rfloor$ and $r + 1 \le D_{i,j} + 1 = i + j - (3q + 1)$,~\eqref{eq:Epoly-vp} follows.
+\end{proof}
+
+From Lemma~\ref{lem:entry-vp}, a symmetric diagonal scaling of $E_q$ yields the $(z-1)$-adic and small-prime bounds on $v_p(J_q)$, while returning to the monomial basis $H_q$ establishes $p$-adic integrality for all $p > A$ with $p \nmid (z - 1)$.
+
+\begin{proposition}\label{prop:small-primes}
+Let $z \in \Z \setminus \{0, 1, 2\}$ and let $q \ge 5$ be an odd prime.
+\begin{enumerate}
+ \item For every prime $p \mid (z - 1)$ (solely $p = 2$ when $z = -1$),
+ \[
+ v_p(J_q) \ge -\left(\frac{A^2}{16} - \frac{A}{4}\right) v_p(z - 1) - 2C \lfloor \log_p(2C) \rfloor.
+ \]
+ \item For every prime $p \nmid (z - 1)$ (including $p \mid z$), $v_p(J_q) \ge -2C \lfloor \log_p(2C) \rfloor$. In particular, $v_p(J_q) \ge -2C$ for $\sqrt{2C} < p \le A$ with $p \nmid z(z - 1)$, and $v_p(J_q) \ge 0$ for $p > A$ with $p \nmid (z - 1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), let $p \mid (z - 1)$ and set $d_i := \max\!\big(0, i - \frac{3q+1}{2}\big)$ for $0 \le i < C$ (an integer since $q$ is odd). Because $\max(0, x) + \max(0, y) \ge \max(0, x + y)$ for all $x, y \in \R$, we have
+\[
+ d_i + d_j \ge \max\!\big(0, i + j - (3q + 1)\big) \qquad (0 \le i, j < C).
+\]
+Multiply both row $i$ and column $i$ of $E_q$ by $(z - 1)^{d_i} p^{\lfloor \log_p(2C) \rfloor}$ for each $0 \le i < C$. Every entry $(i, j)$ is thereby multiplied by $(z - 1)^{d_i + d_j} p^{2 \lfloor \log_p(2C) \rfloor}$, which clears all $p$-adic denominators in both $E_{\mathrm{pole}}$ and $E_{\mathrm{poly}}$ by Lemma~\ref{lem:entry-vp}. Taking the determinant of the resulting $\Z_p$-integral matrix yields
+\[
+ v_p(J_q) = v_p(\det E_q) \ge -2 \left(\sum_{i=0}^{C-1} d_i\right) v_p(z - 1) - 2C \lfloor \log_p(2C) \rfloor.
+\]
+As $i$ runs from $0$ to $C - 1 = \frac{5q - 1}{2}$, the nonzero values of $d_i$ are $1, 2, \dots, q - 1$, so $2 \sum_{i=0}^{C-1} d_i = q(q - 1) = \frac{A^2}{16} - \frac{A}{4}$, proving~(1).
+
+For~(2), if $p \nmid (z - 1)$, then $v_p(z - 1) = 0$, so Lemma~\ref{lem:entry-vp} gives $v_p(E_q[i, j]) \ge -2 \lfloor \log_p(2C) \rfloor$ for all $i, j$, whence $v_p(J_q) = v_p(\det E_q) \ge -2C \lfloor \log_p(2C) \rfloor$. When $\sqrt{2C} < p \le A$, $\lfloor \log_p(2C) \rfloor = 1$, giving $v_p(J_q) \ge -2C$. Finally, when $p > A$ with $p \nmid (z - 1)$, we evaluate $v_p(J_q)$ from the monomial-basis matrix $H_q = H_{\mathrm{pole}} + H_{\mathrm{poly}}$ rather than $E_q$ (avoiding the primes in $(A, 2C-2]$ dividing $d_{2C-2}$): since $k \le A < p$, every entry of $H_{\mathrm{pole}}$ lies in $\Z_p$; since $(t)_{A+1} \in \Z[t]$ is monic and $p \nmid (z - 1)$, every entry of $H_{\mathrm{poly}}$ lies in $\Z_p$ as in Lemma~\ref{lem:Hpoly-vq}. Thus $v_p(\det H_q) \ge 0$, and since $p > A > C$, we have $v_p(\prod_{i=0}^{C-1} i!^2) = 0$, proving $v_p(J_q) \ge 0$.
+\end{proof}
+
+In the range $\sqrt{2C} < p \le A$ with $p \nmid z(z - 1)$, the uniform bound $v_p(J_q) \ge -2C$ ignores substantial $p$-adic cancellations coming from the binomial coefficients in $c_k$ and the Vandermonde factors in~\eqref{eq:LCB}. The next proposition captures these cancellations via Kummer's theorem and Schur polynomial integrality.
+
+\begin{proposition}\label{prop:scb}
+Let $p \in (\sqrt{2C}, A]$ be a prime with $p \nmid z(z - 1)$. Set $g_p := \lfloor A/p \rfloor - 2\lfloor B/p \rfloor$ and
+\[
+ \omega_p(k) := \mathbf{1}_{(k \bmod p) > (A \bmod p)} + 2\,\mathbf{1}_{(k \bmod p) + (B \bmod p) \ge p} - 2\,\mathbf{1}_{k \ge p} \qquad (0 \le k \le A).
+\]
+For each residue class $0 \le r < p$, sort $\{\omega_p(k) : 0 \le k \le A,\; k \equiv r \pmod p\}$ in nondecreasing order as $v_{r,0} \le v_{r,1} \le \dots$, form the multiset $\mathcal{M}_p$ consisting of all $v_{r,m} + 2m$ together with $C$ copies of $g_p$, and let $\Sigma_p$ be the sum of the $C$ smallest elements of $\mathcal{M}_p$. Then
+\begin{equation}\label{eq:scb-bound}
+ v_p(J_q) \ge \Sigma_p - 2 \sum_{i=0}^{C-1} \lfloor i/p \rfloor.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $2C = 5q + 1 > \frac{9q - 1}{2} = A + B$, the hypothesis $p > \sqrt{2C}$ implies $p^2 > A + B$. Every integer in $[0, A + B]$ therefore has at most two base-$p$ digits. By Kummer's theorem, $v_p\big(\binom{A}{k}\big) = \mathbf{1}_{(k \bmod p) > (A \bmod p)}$ and $v_p\big(\binom{k+B}{B}^2\big) = 2\,\mathbf{1}_{(k \bmod p) + (B \bmod p) \ge p}$. Furthermore, because $k \le A < p^2$, the harmonic sums $H_k(z^{-1})$ and $H_{k,2}(z^{-1})$ have $p$-adic valuation at least $0$ for $k < p$ and at least $-2$ for $k \ge p$. Since $p \nmid z$, we deduce $v_p(w_k) \ge \omega_p(k)$ for all $0 \le k \le A$.
+
+For $H_{\mathrm{poly}}$, since $(t)_{A+1} \in \Z[t]$ is monic, $p \nmid (z - 1)$, and $p^2 > A$, the argument of Lemma~\ref{lem:Hpoly-vq} gives $v_p((H_{\mathrm{poly}})_{i,j}) \ge v_p(A!) - 2 v_p(B!) = \lfloor A/p \rfloor - 2\lfloor B/p \rfloor = g_p$. Applying the Laplace--Cauchy--Binet expansion~\eqref{eq:LCB} at the prime $p$ together with Schur polynomial integrality $v_p(\det(V_{I,S})\det(V_{J,S})) \ge 2 \sum_{r=0}^{p-1} \binom{m_r}{2}$ shows that every summand in~\eqref{eq:LCB} has $p$-adic valuation bounded below by a sum of $C$ elements of $\mathcal{M}_p$, hence at least $\Sigma_p$. Therefore $v_p(\det H_q) \ge \Sigma_p$. Subtracting $v_p\big(\prod_{i=0}^{C-1} i!^2\big) = 2 \sum_{i=0}^{C-1} \lfloor i/p \rfloor$ (valid since $p^2 > 2C > C$) proves~\eqref{eq:scb-bound}.
+\end{proof}
+
+%==============================================================================
+\section{Summation over Primes and Total Arithmetic Bound}\label{sec:prime-sum}
+%==============================================================================
+
+Section~\ref{sec:local-padic} produced a family of discrete lower bounds on $v_p(J_q)$ for every rational prime $p$. To assemble these local bounds into a global integer denominator $M_q$ such that $M_q J_q \in \Z \setminus \{0\}$ and evaluate the asymptotic exponential growth rate $\limsup_{q \to \infty} A^{-2} \log M_q$, we must sum the resulting prime exponents over all $p \le A$ weighted by $\log p$. Following the prime-summation framework standard in irrationality proofs (cf.~\cite{Lai2026}), we separate the primes into four ranges: the fixed divisors $p \mid z(z - 1)$, small primes $p \le \sqrt{2C}$, the cutoff range $\sqrt{2C} < p \le A/32$ (where the uniform bound $v_p(J_q) \ge -2C$ is retained), and the principal range $A/32 < p \le A$ (where Proposition~\ref{prop:scb} is exploited in full).
+
+In this section, we first record the standard Prime Number Theorem summation lemma for bounded piecewise-continuous functions (Lemma~\ref{lem:pnt-sum}). We then express the asymptotic limit of the Schur--Cauchy--Binet bound~\eqref{eq:scb-bound} as a piecewise-linear function $\Phi_{\mathrm{odd}}(x)$ on $[1/32, 1]$ and evaluate its rational integral $I_{\mathrm{odd}}$ (Lemma~\ref{lem:I-odd}), explaining both the primary floor-function breakpoints and the secondary greedy-cutoff and truncation breakpoints. Combining all four prime ranges yields the total arithmetic upper bound in Proposition~\ref{prop:total-arith}.
+
+\begin{lemma}\label{lem:pnt-sum}
+Let $0 < u < v$ be fixed real numbers and let $f : [u, v] \to \R$ be bounded and piecewise continuous (with finitely many discontinuities). Then
+\begin{equation}\label{eq:pnt-sum}
+ \lim_{X \to \infty} \frac{1}{X} \sum_{u X < p \le v X} f\!\left(\frac{p}{X}\right) \log p = \int_{u}^{v} f(x)\,dx.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the Prime Number Theorem, Chebyshev's function $\theta(t) := \sum_{p \le t} \log p$ satisfies $\theta(t) = t + o(t)$ as $t \to \infty$. Consequently,~\eqref{eq:pnt-sum} holds immediately when $f = \mathbf{1}_{(\alpha, \beta]}$ is the indicator function of a subinterval $(\alpha, \beta] \subset [u, v]$, since
+\[
+ \frac{1}{X} \sum_{\alpha X < p \le \beta X} \log p = \frac{\theta(\beta X) - \theta(\alpha X)}{X} \longrightarrow \beta - \alpha = \int_{u}^{v} \mathbf{1}_{(\alpha, \beta]}(x)\,dx.
+\]
+By linearity,~\eqref{eq:pnt-sum} holds for every step function on $[u, v]$. For a general bounded piecewise-continuous function $f$ on $[u, v]$ and any $\varepsilon > 0$, there exist step functions $g_-, g_+$ on $[u, v]$ such that $g_- \le f \le g_+$ everywhere and $\int_{u}^{v} (g_+(x) - g_-(x))\,dx < \varepsilon$. Applying~\eqref{eq:pnt-sum} to $g_-$ and $g_+$ and letting $\varepsilon \to 0^+$ establishes the lemma.
+\end{proof}
+
+To formulate the continuous limit of Proposition~\ref{prop:scb} for $x = p/A \in (0, 1]$, set
+\[
+ u_A := x^{-1}, \qquad u_B := (8x)^{-1}, \qquad u_C := 5(8x)^{-1},
+\]
+with integer parts $q_A := \lfloor u_A \rfloor$, $q_B := \lfloor u_B \rfloor$, $q_C := \lfloor u_C \rfloor$ and fractional parts $f_A := u_A - q_A$, $f_B := u_B - q_B$, $f_C := u_C - q_C$. Define
+\[
+ g(x) := q_A - 2 q_B, \qquad \mathrm{norm}(x) := q_C(q_C - 1) + 2 q_C f_C.
+\]
+For a residue class $r \in \{0, \dots, p - 1\}$ with $t = r/p \in [0, 1)$, the two indicator conditions $t > f_A$ and $t + f_B \ge 1$ partition $[0, 1)$ into four intervals of lengths
+\begin{align*}
+ \ell_1(x) &:= \min(f_A, 1 - f_B), & \ell_2(x) &:= \max(0, 1 - f_B - f_A), \\
+ \ell_3(x) &:= \max(0, f_A - (1 - f_B)), & \ell_4(x) &:= 1 - \max(f_A, 1 - f_B).
+\end{align*}
+In each interval, sorting $\{\omega_p(mp + r) : 0 \le mp + r \le A\}$ and adding the Vandermonde increment $+2j$ produces the weighted marginal values:
+\begin{itemize}
+ \item weight $\ell_1(x)$: $-2 + 2j$ ($0 \le j \le q_A - 1$) and $2 q_A$ (the $m = 0$ term);
+ \item weight $\ell_2(x)$: $-1 + 2j$ ($0 \le j \le q_A - 2$) and $2 q_A - 1$ (the $m = 0$ term);
+ \item weight $\ell_3(x)$: $2j$ ($0 \le j \le q_A - 1$) and $2 q_A + 2$ (the $m = 0$ term);
+ \item weight $\ell_4(x)$: $1 + 2j$ ($0 \le j \le q_A - 2$) and $2 q_A + 1$ (the $m = 0$ term);
+ \item weight $u_C$: $g(x)$ (from $H_{\mathrm{poly}}$).
+\end{itemize}
+Let $S(x)$ denote the greedy weighted sum of the $u_C$ smallest weighted marginals drawn from these five families, and set $\lambda(x) := x\big(S(x) - \mathrm{norm}(x)\big)$. With cutoff $1/32$, define
+\begin{equation}\label{eq:Phi-odd}
+ \Phi_{\mathrm{odd}}(x) :=
+ \begin{cases}
+ \dfrac{5}{4} & \text{if } 0 < x \le \dfrac{1}{32}, \\[8pt]
+ \min\!\left(\dfrac{5}{4},\, -\lambda(x)\right) & \text{if } \dfrac{1}{32} < x \le 1.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:I-odd}
+On $[1/32, 1]$, the function $\Phi_{\mathrm{odd}}(x)$ is piecewise linear with finitely many rational breakpoints, and its integral is the rational number
+\begin{equation}\label{eq:I-odd}
+ I_{\mathrm{odd}} := \int_{0}^{1} \Phi_{\mathrm{odd}}(x)\,dx = \frac{26\,158\,685\,570\,440\,761\,934\,604\,905\,514\,539}{72\,806\,074\,651\,135\,782\,083\,622\,816\,921\,600} < 0.359292624.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Partition $[1/32, 1]$ at the finitely many primary rational breakpoints where $x^{-1} \in \Z$ ($x = 1/k$, $1 \le k \le 32$), $(8x)^{-1} \in \Z$ ($x = 1/(8k)$, $1 \le k \le 4$), $5(8x)^{-1} \in \Z$ ($x = 5/(8k)$, $1 \le k \le 20$), or $f_A(x) + f_B(x) = 1$ ($x = 9/(8m)$, $2 \le m \le 36$). On the interior of each primary subinterval, the integers $q_A, q_B, q_C, g(x)$ and the sign of $f_A + f_B - 1$ are constant, so every weight $\ell_1, \ell_2, \ell_3, \ell_4$, the demand $u_C$, and the normalization $\mathrm{norm}(x)$ are affine functions of $u := x^{-1}$ with rational coefficients.
+
+Within a fixed primary subinterval, the cumulative weight of all marginal items having value at most any fixed integer $v$ is an affine function of $u$, so the index of the critical marginal value where the cumulative weight first reaches $u_C(u)$ changes only at the finitely many rational points where a cumulative weight equals $u_C(u)$. Refining the partition at these secondary greedy-cutoff breakpoints, $S(x)$ is purely affine in $u = x^{-1}$ on each refined subinterval, and therefore $-\lambda(x) = x(\mathrm{norm}(x) - S(x))$ is purely affine in $x$ with rational coefficients. Finally, the truncation $\min(5/4, -\lambda(x))$ introduces finitely many additional rational breakpoints where $-\lambda(x) = 5/4$ (nine internal kinks in total across $[1/32, 1]$). Integrating the resulting affine pieces in rational arithmetic over all subintervals and adding $\frac{5}{4} \cdot \frac{1}{32}$ from $(0, 1/32]$ yields~\eqref{eq:I-odd}.
+\end{proof}
+
+We now combine Propositions~\ref{prop:q-adic-nonvanishing}, \ref{prop:small-primes}, and~\ref{prop:scb} with Lemmas~\ref{lem:pnt-sum} and~\ref{lem:I-odd} to construct the global denominator $M_q$ and bound its asymptotic growth.
+
+\begin{proposition}\label{prop:total-arith}
+For every prime $q > Q_0(z, d)$, there exists a positive integer $M_q$ such that $M_q J_q \in \Z \setminus \{0\}$ and
+\begin{equation}\label{eq:arith-bound}
+ \limsup_{q \to \infty} \frac{\log M_q}{A^2} \le I_{\mathrm{odd}} + \frac{1}{16} \log |z - 1|.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each prime $q > Q_0(z, d)$, define $M_q := \prod_{p} p^{-L_p}$, where the integer exponents $L_p \le 0$ are chosen as follows:
+\begin{itemize}
+ \item for $p \mid (z - 1)$, set $L_p := -\big(\frac{A^2}{16} - \frac{A}{4}\big) v_p(z - 1) - 2C \lfloor \log_p(2C) \rfloor$;
+ \item for $p \mid z$ or $p \le A/32$ with $p \nmid (z - 1)$, set $L_p := -2C \lfloor \log_p(2C) \rfloor$;
+ \item for $A/32 < p \le A$ with $p \nmid z(z - 1)$, set $L_p := \max\!\big(-2C,\, \Sigma_p - 2 \sum_{i=0}^{C-1} \lfloor i/p \rfloor\big)$;
+ \item for $p > A$ with $p \nmid z(z - 1)$, set $L_p := 0$.
+\end{itemize}
+By Propositions~\ref{prop:small-primes} and~\ref{prop:scb}, we have $v_p(M_q J_q) = v_p(J_q) - L_p \ge 0$ for every prime $p$, so $M_q J_q \in \Z$. Since $J_q \neq 0$ by Proposition~\ref{prop:q-adic-nonvanishing}, we conclude that $M_q J_q \in \Z \setminus \{0\}$.
+
+To prove~\eqref{eq:arith-bound}, we estimate $\frac{1}{A^2} \sum_p (-L_p) \log p$ across the four ranges:
+\begin{enumerate}
+ \item \emph{Primes $p \mid z(z - 1)$.} Summing over $p \mid (z - 1)$ gives $\big(\frac{A^2}{16} - \frac{A}{4}\big) \sum_{p \mid (z-1)} v_p(z - 1) \log p + O(A \log A) = \frac{A^2}{16} \log|z - 1| + O(A \log A)$, while the finitely many primes $p \mid z$ contribute $O(A \log A)$.
+ \item \emph{Small primes $p \le \sqrt{2C}$ with $p \nmid z(z - 1)$.} For each such prime, $-L_p \log p \le 2C \log(2C)$, so the total contribution is at most $2C \log(2C) \cdot \pi(\sqrt{2C}) = O(A^{3/2}) = o(A^2)$.
+ \item \emph{Cutoff primes $\sqrt{2C} < p \le A/32$ with $p \nmid z(z - 1)$.} Here $\lfloor \log_p(2C) \rfloor = 1$, so $-L_p = 2C = \frac{5}{4} A + O(1)$. By the Prime Number Theorem,
+ \[
+ \frac{1}{A^2} \sum_{\substack{\sqrt{2C} < p \le A/32 \\ p \nmid z(z-1)}} (-L_p) \log p = \frac{5}{4 A} \theta(A/32) + o(1) \longrightarrow \frac{5}{4} \cdot \frac{1}{32} = \int_{0}^{1/32} \Phi_{\mathrm{odd}}(x)\,dx.
+ \]
+ \item \emph{Principal primes $A/32 < p \le A$ with $p \nmid z(z - 1)$.} Set $x := p/A \in (1/32, 1]$. Then $A/p = u_A$, $B/p = u_B - \frac{1}{2p} = u_B + O(A^{-1})$, and $C/p = u_C + \frac{1}{2p} = u_C + O(A^{-1})$. Writing $C = q_C p + r_C$ with $r_C/p = f_C + O(A^{-1})$, we have
+ \[
+ 2 \sum_{i=0}^{C-1} \lfloor i/p \rfloor = p\, q_C(q_C - 1) + 2 q_C r_C = p\,\mathrm{norm}(x) + O(1).
+ \]
+ Similarly, whenever $x$ stays outside an $O(A^{-1})$-neighborhood of the finitely many breakpoints of $\Phi_{\mathrm{odd}}$, the integer parts $\lfloor B/p \rfloor = q_B$, $\lfloor C/p \rfloor = q_C$, and the residue-class counts match $p \ell_1(x), \dots, p \ell_4(x)$ up to $O(1)$, yielding $\Sigma_p = p S(x) + O(1)$ and hence
+ \[
+ \frac{-L_p}{A} = \min\!\left(\frac{2C}{A},\, \frac{p}{A}\big(\mathrm{norm}(x) - S(x)\big) + O(A^{-1})\right) = \Phi_{\mathrm{odd}}(x) + O(A^{-1}).
+ \]
+ In the $O(A^{-1})$-neighborhood of the finitely many breakpoints, we still have the uniform bound $-L_p / A \le 2C/A \le 2$, and the total prime weight $\frac{1}{A}\sum \log p$ inside these neighborhoods is $o(1)$ by the Prime Number Theorem. Applying Lemma~\ref{lem:pnt-sum} to $\Phi_{\mathrm{odd}}$ on $[1/32, 1]$ therefore yields
+ \[
+ \lim_{q \to \infty} \frac{1}{A^2} \sum_{\substack{A/32 < p \le A \\ p \nmid z(z-1)}} (-L_p) \log p = \int_{1/32}^{1} \Phi_{\mathrm{odd}}(x)\,dx.
+ \]
+\end{enumerate}
+Adding the four limits and invoking Lemma~\ref{lem:I-odd} proves~\eqref{eq:arith-bound}.
+\end{proof}
+
+\begin{remark}
+Equivalently, applying the rational product formula $-\log|J_q| = \sum_p (-v_p(J_q)) \log p$ directly to the local bounds of Propositions~\ref{prop:small-primes} and~\ref{prop:scb} yields $-\log|J_q| \le A^2\big(I_{\mathrm{odd}} + \frac{1}{16}\log|z - 1| + \varepsilon\big)$ for all sufficiently large primes $q$ without explicitly naming the integer $M_q$.
+\end{remark}
+
+%==============================================================================
+\section{Analytic Upper Bounds via Heine's Formula and Frostman's Inequality}\label{sec:analytic}
+%==============================================================================
+
+Having bounded the denominator growth $\limsup_{q \to \infty} A^{-2} \log M_q$ from above in Proposition~\ref{prop:total-arith}, we now turn to the archimedean side of the argument: bounding $\limsup_{q \to \infty} A^{-2} \log |J_q|$ from above. The contour integral representation of Proposition~\ref{prop:contour-rep} expresses $H_q$ as the Hankel moment matrix of the weight $W_q^\pm(t)\,dt$ along $\gamma_\pm$, so Heine's determinant identity writes $\det H_q$ as a $C$-fold contour integral involving the squared Vandermonde factor $\prod_{1 \le i < j \le C} (t_i - t_j)^2$.
+
+After rescaling $t_i = A u_i$, the asymptotic behavior of $|W_q^\pm(A u)|$ is governed by Stirling's formula applied to $R_q(A u)$, which produces a limiting external field $Q_z^\pm(u)$ on the scaled contour $\Gamma_+ = [\frac{1}{8}, \infty)$ or $\Gamma_- = \{\frac{1}{8} + \kappa|y| + iy : y \in \R\}$. Because $R_q(t)$ contains $\Gamma(t - B)^{-2}$ and $B = b A - \frac{1}{2}$, care is required near $u = \frac{1}{8}$ (where $\mathrm{Re}(t - B) = \frac{1}{2}$) and along the horizontal legs of $\gamma_+/A$ (where $|\mathrm{Im}(u)| \le \frac{1}{2A}$); we establish the uniform Stirling and weight estimates in Lemma~\ref{lem:stirling}. Next, to upper-bound the discrete logarithmic energy $\frac{1}{C^2}\sum_{i \neq j} \log|u_i - u_j|$ via subharmonic circle-smoothing and Saff--Totik's conditional negative definiteness theorem~\cite[Theorem~I.1.8]{SaffTotik1997}, we must control the perturbation of the logarithmic potential $U^\nu$ under shifts of size $O(A^{-1})$. Although $U^\nu$ is not Lipschitz for piecewise-constant densities, we prove in Lemma~\ref{lem:log-lip} that it is uniformly log-Lipschitz, yielding an $O(A^{-1}\log A) = o(1)$ error that leaves the asymptotic Frostman bound intact (Proposition~\ref{prop:heine-frostman}). Finally, Proposition~\ref{prop:monotonicity} establishes a uniform monotonicity inequality reducing all $z \ge 4$ to $z = 4$ and all $z \le -2$ to $z = -2$.
+
+Recall $b = \frac{1}{8}$ and $c = \frac{5}{8}$. On $\C \setminus (-\infty, \frac{1}{8})$, define the Stirling potential
+\begin{equation}\label{eq:VR-def}
+ V_R(u) := -\frac{1}{4}\log\!\left(\frac{1}{8}\right) + \mathrm{Re}\!\left( 3 u \log u - 2\left(u - \frac{1}{8}\right)\log\!\left(u - \frac{1}{8}\right) - (u + 1)\log(u + 1) \right),
+\end{equation}
+extended continuously to $u = \frac{1}{8}$ by $0 \log 0 := 0$. Define the limiting contours and external fields by
+\begin{align*}
+ \Gamma_+ &:= \left[\frac{1}{8}, \infty\right), & Q_z^+(u) &:= c^{-1}\big(V_R(u) - u \log z\big) && (z \ge 3), \\
+ \Gamma_- &:= \left\{\frac{1}{8} + \kappa|y| + i y : y \in \R\right\}, & Q_z^-(u) &:= c^{-1}\big(V_R(u) - \mathrm{Re}(u)\log |z| - \pi |\mathrm{Im}(u)|\big) && (z \le -1).
+\end{align*}
+For a compactly supported probability measure $\nu$ on $\Gamma \in \{\Gamma_+, \Gamma_-\}$, set
+\[
+ U^\nu(w) := \int_{\Gamma} \log |w - v|\,d\nu(v), \qquad I(\nu) := \iint_{\Gamma \times \Gamma} \log |u - v|\,d\nu(u)\,d\nu(v).
+\]
+
+\begin{lemma}\label{lem:stirling}
+Fix $z \in \Z \setminus \{0, 1, 2\}$ and (when $z \le -1$) $\kappa \in (0, 1)$.
+\begin{enumerate}
+ \item Uniformly for $u \in \gamma_\pm / A$ and all odd primes $q \ge 5$,
+ \[
+ \frac{1}{A} \log |R_q(A u)| = V_R(u) + O\!\Big(A^{-1}\big(\log A + \log(1 + |u|)\big)\Big).
+ \]
+ \item For $z \ge 3$ and any $\eta \in (0, \frac{1}{4}\log z)$, there exists $A_0(\eta)$ such that for all $A \ge A_0(\eta)$ and all $u \in \gamma_+/A$,
+ \[
+ \frac{1}{A} \log\!\big(e^{\mathrm{Re}(u)} |W_q^+(A u)|\big) \le c\, Q_{z,\eta}^+(\mathrm{Re}(u)) + O(A^{-1}\log A), \qquad Q_{z,\eta}^+(x) := Q_z^+(x) + \frac{\eta}{c} x.
+ \]
+ \item For $z = -m \le -1$ and any $\eta \in (0, \frac{\pi}{4})$, there exists $A_0(\eta)$ such that for all $A \ge A_0(\eta)$ and all $u \in \gamma_-/A$,
+ \[
+ \frac{1}{A} \log\!\big(e^{|\mathrm{Im}(u)|} |W_q^-(A u)|\big) \le c\, Q_{z,\eta}^-(u) + O(A^{-1}\log A), \qquad Q_{z,\eta}^-(u) := Q_z^-(u) + \frac{\eta}{c}|\mathrm{Im}(u)|.
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Using $(t - B)_B = \Gamma(t)/\Gamma(t - B)$ and $(t)_{A+1} = \Gamma(t + A + 1)/\Gamma(t)$, we rewrite~\eqref{eq:Rq-def} as
+\[
+ R_q(t) = \frac{A!}{B!^2} \frac{\Gamma(t)^3}{\Gamma(t - B)^2 \Gamma(t + A + 1)}.
+\]
+Since $x_0 = B + \frac{1}{2}$, every point $t = A u \in \gamma_\pm$ satisfies $\mathrm{Re}(t - B) \ge \frac{1}{2}$, as well as $\mathrm{Re}(t) \ge B + \frac{1}{2}$ and $\mathrm{Re}(t + A + 1) \ge A + B + \frac{3}{2}$. On the half-plane $\mathrm{Re}(s) \ge \frac{1}{2}$, Stirling's formula gives $\log|\Gamma(s)| = \mathrm{Re}\big((s - \frac{1}{2})\log s - s\big) + O(1)$ uniformly. Substituting $B = b A - \frac{1}{2}$ and $s \in \{A u, A u - B, A u + A + 1\}$, the terms of order $A \log A$ have total coefficient $1 - 2b + 3u - 2(u - b) - (u + 1) = 0$, and the terms of order $A$ have total coefficient $-1 + 2b - 3u + 2(u - b) + (u + 1) = 0$. The remaining shift between $(A(u - b) + \frac{1}{2})\log(A(u - b) + \frac{1}{2})$ and $A(u - b)\log(A(u - b))$ is bounded by $O(\log A + \log(1 + |u|))$ uniformly for $\mathrm{Re}(u) \ge b = \frac{1}{8}$ (at $u = b$, the former is $O(1)$ and the latter is $0$; for $0 < |u - b| \le 1$, $|A(u - b)\log(1 + \frac{1}{2A(u-b)})| = O(1)$ and $|\frac{1}{2}\log(A(u-b)+\frac{1}{2})| = O(\log A)$). Dividing by $A$ yields~(1).
+
+For~(2), on $\gamma_+/A$ we have $|\mathrm{Im}(u)| \le \frac{1}{2A}$ and Lemma~\ref{lem:trig-bounds}(1) bounds $|\cot(\pi A u)|$ and $|\sin(\pi A u)|^{-2}$ uniformly. Since $V_R(u)$ is smooth away from $u = \frac{1}{8}$ and $(u - \frac{1}{8})\log(u - \frac{1}{8})$ varies by at most $O(A^{-1}\log A)$ under a vertical displacement of size $\frac{1}{2A}$, we have $|V_R(u) - V_R(\mathrm{Re}(u))| = O(A^{-1}\log A)$ uniformly on $\gamma_+/A$. Choosing $A_0(\eta)$ large enough that $A^{-1}\mathrm{Re}(u) + O(A^{-1}\log(1 + |u|)) \le \eta \mathrm{Re}(u) + O(A^{-1}\log A)$ for all $A \ge A_0(\eta)$ gives~(2).
+
+For~(3), on $\gamma_-/A$ Lemma~\ref{lem:trig-bounds}(2) supplies $|\pi/\sin(\pi A u)| \le K_0 e^{-\pi A |\mathrm{Im}(u)|}$ and $|\cot(\pi A u)| \le K_0$, while $|u| \le \frac{1}{8} + \sqrt{1 + \kappa^2}\,|\mathrm{Im}(u)|$. Choosing $A_0(\eta)$ large enough that $A^{-1}|\mathrm{Im}(u)| + O(A^{-1}\log(1 + |u|)) \le \eta |\mathrm{Im}(u)| + O(A^{-1}\log A)$ for all $A \ge A_0(\eta)$ gives~(3).
+\end{proof}
+
+We next establish the uniform log-Lipschitz continuity of the logarithmic potential $U^\nu$ for any compactly supported probability measure $\nu$ on $\Gamma \in \{\Gamma_+, \Gamma_-\}$ with bounded arc-length density.
+
+\begin{lemma}\label{lem:log-lip}
+Let $\nu$ be a compactly supported probability measure on $\Gamma \in \{\Gamma_+, \Gamma_-\}$ with bounded arc-length density $M := \|\nu'\|_\infty < \infty$. Then there exists a constant $C_\nu > 0$ (depending only on $M$, $\kappa$, and $\operatorname{diam}(\supp\nu)$) such that for all $w, w' \in \C$ with $|w - w'| \le \frac{1}{2}$,
+\begin{equation}\label{eq:log-lip}
+ \big| U^\nu(w) - U^\nu(w') \big| \le C_\nu\, |w - w'| \big(1 + |\log|w - w'||\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\delta := |w - w'| \in (0, \frac{1}{2}]$ and decompose $\Gamma$ into $E_1 := \{v \in \Gamma : |v - w| \le 2\delta\}$ and $E_2 := \Gamma \setminus E_1$. Every disk of radius $r > 0$ meets $\Gamma_+$ in a segment of arc length at most $2r$ and meets $\Gamma_-$ in at most two segments of total arc length at most $4r$. On $E_1$, we have $|v - w'| \le 3\delta$, so integrating $|\log|w - v|| + |\log|w' - v||$ against the bounded arc-length density $M\,ds$ over at most two segments of length $\le 4\delta$ yields
+\[
+ \int_{E_1} \big|\log|w - v| - \log|w' - v|\big|\,d\nu(v) \le C_1 M \int_{0}^{3\delta} |\log s|\,ds = 3 C_1 M \delta \big(1 + |\log(3\delta)|\big)
+\]
+for an absolute constant $C_1 > 0$. On $E_2$, every point $w_t := (1 - t)w + t w'$ ($t \in [0, 1]$) satisfies $|v - w_t| \ge |v - w| - \delta \ge \frac{1}{2}|v - w|$, so the mean value theorem gives $|\log|w - v| - \log|w' - v|| \le \frac{2\delta}{|v - w|}$. Setting $R := \operatorname{diam}(\supp\nu) + 1$, integrating $\frac{2\delta}{|v - w|}$ over $E_2 \cap \supp(\nu)$ gives
+\[
+ \int_{E_2} \big|\log|w - v| - \log|w' - v|\big|\,d\nu(v) \le 4 M \delta \int_{2\delta}^{R} \frac{ds}{s} + \frac{2\delta}{R} \le C_2 M \delta \big(1 + |\log\delta|\big),
+\]
+where the term $2\delta/R$ covers the case $\dist(w, \supp\nu) > R$. Combining the two estimates proves~\eqref{eq:log-lip}.
+\end{proof}
+
+\begin{remark}\label{rem:log-lip}
+The logarithmic factor in Lemma~\ref{lem:log-lip} cannot be removed: for the uniform probability measure $\nu$ on $[0, 1]$ ($M = 1$), $U^\nu(u) = (1 - u)\log|1 - u| + u \log|u| - 1$ has derivative $\log|u/(1 - u)|$, which diverges as $u \to 0^+$ and $u \to 1^-$. Thus $U^\nu$ is not Lipschitz, but the log-Lipschitz bound~\eqref{eq:log-lip} produces an error $O(A^{-1}\log A) = o(1)$ for displacements of order $O(A^{-1})$, which suffices for the asymptotic bound below.
+\end{remark}
+
+We now prove the Heine--Frostman upper bound on $\limsup_{q \to \infty} A^{-2} \log |J_q|$.
+
+\begin{proposition}\label{prop:heine-frostman}
+Let $\nu$ be a compactly supported probability measure on $\Gamma \in \{\Gamma_+, \Gamma_-\}$ with bounded arc-length density. Then for every $z \in \Z \setminus \{0, 1, 2\}$ (including $z = -1$),
+\begin{equation}\label{eq:heine-frostman}
+ \limsup_{q \to \infty} \frac{\log |J_q|}{A^2} \le c^2 \left( \frac{3}{2} - \log c + \sup_{u \in \Gamma} \Big( 2 U^\nu(u) + Q_z^\pm(u) \Big) - I(\nu) \right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:contour-rep} and Heine's determinant identity,
+\[
+ \det H_q = \frac{1}{C!} \int_{\gamma_\pm^C} \prod_{1 \le i < j \le C} (t_i - t_j)^2 \prod_{i=1}^{C} W_q^\pm(t_i)\,dt_i.
+\]
+Rescaling $t_i = A u_i$ introduces $A^{2\binom{C}{2} + C} = A^{C^2}$ and yields
+\begin{equation}\label{eq:heine-scaled}
+ |\det H_q| \le \frac{A^{C^2}}{C!} \int_{(\gamma_\pm/A)^C} \prod_{1 \le i < j \le C} |u_i - u_j|^2 \prod_{i=1}^{C} |W_q^\pm(A u_i)|\,|du_i|.
+\end{equation}
+
+Fix any $(u_1, \dots, u_C) \in (\gamma_\pm/A)^C$. Set $\varepsilon := A^{-3}$, let $\delta_{u_i}^{(\varepsilon)}$ be the uniform probability measure on the circle $|w - u_i| = \varepsilon$, and define the smoothed empirical measure $\widetilde{\mu}_C := \frac{1}{C} \sum_{i=1}^{C} \delta_{u_i}^{(\varepsilon)}$. For $i \neq j$, the subharmonicity of $w \mapsto \log|w - w'|$ implies $\iint \log|w - w'|\,d\delta_{u_i}^{(\varepsilon)}(w)\,d\delta_{u_j}^{(\varepsilon)}(w') \ge \log|u_i - u_j|$, while for $i = j$ the logarithmic energy of $\delta_{u_i}^{(\varepsilon)}$ is $\log \varepsilon = -3 \log A$. Therefore,
+\[
+ \frac{1}{C^2} \sum_{1 \le i \neq j \le C} \log|u_i - u_j| \le I(\widetilde{\mu}_C) + \frac{3 \log A}{C}.
+\]
+Because $\sigma := \widetilde{\mu}_C - \nu$ is a compactly supported signed Borel measure of finite logarithmic energy with total mass $\sigma(\C) = 0$, Saff--Totik~\cite[Theorem~I.1.8]{SaffTotik1997} gives $I(\sigma) \le 0$. Expanding $I(\widetilde{\mu}_C - \nu) \le 0$ yields
+\[
+ I(\widetilde{\mu}_C) \le \frac{2}{C} \sum_{i=1}^{C} \int U^\nu(w)\,d\delta_{u_i}^{(\varepsilon)}(w) - I(\nu).
+\]
+Define the projected point $\widetilde{u}_i \in \Gamma$ by $\widetilde{u}_i := \mathrm{Re}(u_i) \in \Gamma_+$ when $z \ge 3$ and $\widetilde{u}_i := u_i \in \Gamma_-$ when $z \le -1$. Every $w$ on $|w - u_i| = \varepsilon$ satisfies $|w - \widetilde{u}_i| \le \varepsilon + \frac{1}{2A} = O(A^{-1})$, so Lemma~\ref{lem:log-lip} gives
+\[
+ \int U^\nu(w)\,d\delta_{u_i}^{(\varepsilon)}(w) \le U^\nu(\widetilde{u}_i) + O(A^{-1}\log A).
+\]
+
+Fix $\eta > 0$ small ($\eta < \frac{1}{4}\log z$ for $z \ge 3$, $\eta < \frac{\pi}{4}$ for $z \le -1$). Combining the Vandermonde estimate with Lemma~\ref{lem:stirling}(2)--(3) in~\eqref{eq:heine-scaled} and using $\int_{\gamma_+/A} e^{-\mathrm{Re}(u)}\,|du| \le 3$ (respectively $\int_{\gamma_-/A} e^{-|\mathrm{Im}(u)|}\,|du| = 2\sqrt{1 + \kappa^2}$), we obtain for $A \ge A_0(\eta)$:
+\[
+ \frac{\log |\det H_q|}{A^2} \le \frac{C^2}{A^2} \log A + \frac{C^2}{A^2} \left( \sup_{u \in \Gamma} \Big(2 U^\nu(u) + Q_{z,\eta}^\pm(u)\Big) - I(\nu) \right) + O(A^{-1}\log A).
+\]
+By Stirling's formula, $\log \prod_{i=0}^{C-1} i!^2 = 2\sum_{i=0}^{C-1} (i \log i - i + O(\log i)) = C^2 \log C - \frac{3}{2} C^2 + O(C \log C)$. Subtracting $A^{-2} \log \prod_{i=0}^{C-1} i!^2$ and letting $q \to \infty$ (so $C/A \to c$) gives
+\[
+ \limsup_{q \to \infty} \frac{\log |J_q|}{A^2} \le c^2 \left( \frac{3}{2} - \log c + \sup_{u \in \Gamma} \Big(2 U^\nu(u) + Q_{z,\eta}^\pm(u)\Big) - I(\nu) \right).
+\]
+Because $2 U^\nu(u) + Q_{z,\eta}^\pm(u) \to -\infty$ uniformly as $|u| \to \infty$ for all sufficiently small $\eta > 0$, the supremum is attained in a fixed compact subset of $\Gamma$ independent of $\eta$. Letting $\eta \to 0^+$ yields~\eqref{eq:heine-frostman}.
+\end{proof}
+
+\begin{remark}
+In Section~\ref{sec:certification}, while Saff--Totik Theorem~I.1.8, Lemma~\ref{lem:log-lip}, and the discrete Frostman inequality hold in full generality, Proposition~\ref{prop:heine-frostman} is applied specifically to piecewise-uniform rational measures supported on $[\frac{1}{8}, 2]$ (for $z \ge 3$) and to conjugate-symmetric piecewise-uniform rational measures supported on $\{u(y) \in \Gamma_- : |y| \le 1\}$ with $\kappa \in (0, \frac{1}{2}]$ (for $z \le -1$).
+\end{remark}
+
+To handle all infinitely many integers $z \ge 4$ and $z \le -2$ using only two test measures $\nu_4$ and $\nu_{-2}$, we establish a uniform monotonicity inequality comparing the Frostman upper bound $E_{\mathrm{up}}(z; \nu)$ (defined as the right-hand side of~\eqref{eq:heine-frostman}) with the $(z-1)$-adic arithmetic cost $\frac{1}{16}\log|z - 1|$.
+
+\begin{proposition}\label{prop:monotonicity}
+Let $E_{\mathrm{up}}(z; \nu)$ denote the right-hand side of~\eqref{eq:heine-frostman}.
+\begin{enumerate}
+ \item For every integer $z \ge 4$ and every compactly supported probability measure $\nu_4$ on $[\frac{1}{8}, \infty)$ with bounded arc-length density,
+ \[
+ E_{\mathrm{up}}(z; \nu_4) + \frac{1}{16} \log(z - 1) \le E_{\mathrm{up}}(4; \nu_4) + \frac{1}{16} \log 3 + \frac{1}{16} \log\!\left(\frac{4}{3}\right).
+ \]
+ \item For every integer $z \le -2$ and every compactly supported probability measure $\nu_{-2}$ on $\Gamma_-$ with bounded arc-length density,
+ \[
+ E_{\mathrm{up}}(z; \nu_{-2}) + \frac{1}{16} \log |z - 1| \le E_{\mathrm{up}}(-2; \nu_{-2}) + \frac{1}{16} \log 3.
+ \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For every $u \in \Gamma_+$ and $z \ge 4$, we have $u \ge b = \frac{1}{8}$, so $Q_z^+(u) - Q_4^+(u) = -c^{-1} u \log(z/4) \le -\frac{b}{c}\log(z/4)$. Multiplying by $c^2$ yields
+\[
+ E_{\mathrm{up}}(z; \nu_4) - E_{\mathrm{up}}(4; \nu_4) \le -c b \log\!\left(\frac{z}{4}\right) = -\frac{5}{64} \log\!\left(\frac{z}{4}\right) \le -\frac{1}{16} \log\!\left(\frac{z}{4}\right).
+\]
+Adding $\frac{1}{16}\log\frac{z - 1}{3}$ to both sides gives $\frac{1}{16}\log\frac{4(z - 1)}{3z} < \frac{1}{16}\log\frac{4}{3}$, proving~(1). Similarly, for $z = -m \le -2$ and every $u \in \Gamma_-$, we have $\mathrm{Re}(u) \ge b = \frac{1}{8}$, so $E_{\mathrm{up}}(-m; \nu_{-2}) - E_{\mathrm{up}}(-2; \nu_{-2}) \le -\frac{5}{64}\log(m/2) \le -\frac{1}{16}\log(m/2)$. Adding $\frac{1}{16}\log\frac{m + 1}{3}$ yields $\frac{1}{16}\log\frac{2(m + 1)}{3m} \le 0$ for all $m \ge 2$, proving~(2).
+\end{proof}
+
+%==============================================================================
+\section{Analytic Tail Bounds, Interval Bounds, and Proofs of the Main Theorems}\label{sec:certification}
+%==============================================================================
+
+Proposition~\ref{prop:monotonicity} reduces the entire infinite family $z \in \Z \setminus \{0, 1, 2\}$ to four finite test regimes: $z = -1$, $z = -2$, $z = 3$, and $z = 4$. To apply Proposition~\ref{prop:heine-frostman} in each regime, we must obtain an upper bound on $\sup_{u \in \Gamma}(2 U^\nu(u) + Q_z^\pm(u))$ over the unbounded contour $\Gamma$ and a lower bound on the logarithmic energy $I(\nu)$ for a piecewise-constant rational probability measure $\nu$.
+
+We divide this computation into three steps. First, Lemma~\ref{lem:tail-bounds} bounds the unbounded tail ($u \ge 10$ on $\Gamma_+$ and $|y| \ge 6$ on $\Gamma_-$) analytically, reducing the supremum to a compact interval. Second, Lemma~\ref{lem:segment-potentials} derives the closed-form single-segment potentials, establishes unimodality on $\Gamma_+$ and conjugate-ray monotonicity on $\Gamma_-$, and locates the unique real critical point of $V_R$, yielding sharp enclosures on the compact region. Third, Proposition~\ref{prop:iv-cert} records the outward-rounded interval-arithmetic bounds obtained from the four rational measures tabulated in Appendix~\ref{app:measures}. Assembling Propositions~\ref{prop:q-adic-nonvanishing}, \ref{prop:total-arith}, \ref{prop:heine-frostman}, \ref{prop:monotonicity}, and~\ref{prop:iv-cert} then yields Theorem~\ref{thm:unified} and Corollary~\ref{cor:main}.
+
+\begin{lemma}\label{lem:tail-bounds}
+\begin{enumerate}
+ \item For any probability measure $\nu$ supported on $[\frac{1}{8}, 4]$ and any integer $z \ge 3$,
+ \[
+ \sup_{u \ge 10} \Big(2 U^\nu(u) + Q_z^+(u)\Big) \le 2 \log 10 + Q_z^+(10).
+ \]
+ \item For any conjugate-symmetric probability measure $\nu$ supported on $\{u(y) \in \Gamma_- : |y| \le 3\}$ with $\kappa \in (0, \frac{1}{2}]$ (in particular, $\kappa = \frac{2}{5}$),
+ \[
+ \sup_{|y| \ge 6} \Big(2 U^\nu(u(y)) + Q_{-1}^-(u(y))\Big) \le 2 \log 12 + \frac{1 - 6\pi}{5/8} < -23.58.
+ \]
+ Moreover, when $\kappa = \frac{9}{20}$,
+ \[
+ \sup_{|y| \ge 6} \Big(2 U^\nu(u(y)) + Q_{-2}^-(u(y))\Big) \le 2 \log 12 + \frac{1 - (\frac{1}{8} + 6\kappa)\log 2 - 6\pi}{5/8} < -26.72.
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), if $u \ge 10$ and $v \in [\frac{1}{8}, 4]$, then $0 < u - v < u$, so $U^\nu(u) \le \log u$. On $(\frac{1}{8}, \infty)$, differentiating~\eqref{eq:VR-def} gives
+\[
+ V_R'(u) = \log\!\left(\frac{u^3}{(u - \frac{1}{8})^2 (u + 1)}\right).
+\]
+Since $(u - \frac{1}{8})^2 (u + 1) - u^3 = \frac{3}{4} u^2 - \frac{15}{64} u + \frac{1}{64} > 0$ for all $u \ge 1$, we have $V_R'(u) < 0$ on $[1, \infty)$. Moreover, $\frac{d}{du}(2\log u - \frac{u}{c}\log z) = \frac{2}{u} - \frac{8}{5}\log z < 0$ for $u \ge 10$ and $z \ge 3$. Hence $2\log u + Q_z^+(u)$ is strictly decreasing on $[10, \infty)$, proving~(1).
+
+For~(2), by conjugate symmetry it suffices to consider $y \ge 6$. For every $v \in \supp(\nu)$, $|v| \le \frac{1}{8} + 3\sqrt{1 + \kappa^2} < 3.5$, while $|u(y)| \le \frac{1}{8} + y\sqrt{1 + \kappa^2} \le 1.13 y + 0.125$, so $|u(y) - v| \le |u(y)| + 3.5 \le 2y$ for $y \ge 6$, giving $U^\nu(u(y)) \le \log(2y)$. Rewriting the bracketed expression in~\eqref{eq:VR-def} as
+\[
+ 3 u \log u - 2(u - b)\log(u - b) - (u + 1)\log(u + 1) = -2(u - b)\log\!\left(1 - \frac{b}{u}\right) - (u + 1)\log\!\left(1 + \frac{1}{u}\right) - \frac{3}{4}\log u
+\]
+and applying $|\log(1 + w)| \le \frac{|w|}{1 - |w|}$ with $|u(y)| \ge y \ge 6$ gives
+\[
+ V_R(u(y)) \le -\frac{1}{4}\log\!\left(\frac{1}{8}\right) + \frac{2b(|u| + b)}{|u| - b} + \frac{|u| + 1}{|u| - 1} - \frac{3}{4}\log|u| < 0.85 < 1
+\]
+for all $y \ge 6$. The resulting upper bound $2\log(2y) + \frac{1 - \pi y}{5/8}$ (and its analogue with $-(\frac{1}{8} + \kappa y)\log 2$ for $z = -2$) has derivative $\frac{2}{y} - \frac{8\pi}{5} < 0$ for all $y \ge 6$, yielding both estimates at $y = 6$.
+\end{proof}
+
+We now record the analytic monotonicity properties used to enclose $U^\nu$, $I(\nu)$, and $V_R$ sharply on compact subintervals.
+
+\begin{lemma}\label{lem:segment-potentials}
+\begin{enumerate}
+ \item For any interval $[a, d] \subset \R$ with $a < d$, the logarithmic potential of the uniform probability measure $\mu_{[a,d]}$ on $[a, d]$ is
+ \[
+ U_{[a,d]}(u) = \frac{(d - u)\log|d - u| - (a - u)\log|a - u|}{d - a} - 1 \qquad (u \in \R),
+ \]
+ and it attains its maximum on any closed interval $[L, R] \subset \R$ at one of the endpoints $L$ or $R$. The mutual logarithmic energy of $\mu_{[a_1, d_1]}$ and $\mu_{[a_2, d_2]}$ is
+ \[
+ \frac{F(d_1 - a_2) - F(a_1 - a_2) - F(d_1 - d_2) + F(a_1 - d_2)}{(d_1 - a_1)(d_2 - a_2)}, \qquad F(x) := \frac{x^2}{2}\left(\log|x| - \frac{3}{2}\right).
+ \]
+ \item On $[\frac{1}{8}, \infty)$, $V_R'(u)$ vanishes uniquely at $u_2 := \frac{15 + \sqrt{33}}{96}$; thus $V_R(u)$ is strictly increasing on $[\frac{1}{8}, u_2]$ and strictly decreasing on $[u_2, \infty)$.
+ \item On $\Gamma_-$ with $\kappa \in (0, 1)$, let $u(y) := \frac{1}{8} + \kappa y + i y$ ($y \ge 0$). For any $0 \le a < d$, the same-ray potential of the uniform measure on $\{u(s) : s \in [a, d]\}$ equals $\frac{1}{2}\log(1 + \kappa^2) + U_{[a,d]}(y)$, while the conjugate-ray potential
+ \[
+ U_{[a,d]}^{\mathrm{conj}}(y) := \frac{1}{d - a} \int_{a}^{d} \frac{1}{2} \log\!\big(|u(y) - \overline{u(s)}|^2\big)\,ds
+ \]
+ equals $\frac{1}{2}\log(1 + \kappa^2) + \frac{G(d + \alpha y, \beta y) - G(a + \alpha y, \beta y)}{d - a}$ for $y > 0$ (where $\alpha := \frac{1 - \kappa^2}{1 + \kappa^2}$, $\beta := \frac{2\kappa}{1 + \kappa^2}$, and $G(t, r) := \frac{1}{2} t \log(t^2 + r^2) - t + r \arctan(t/r)$), is finite at $y = 0$, and is strictly increasing in $y \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), integrating $\log|u - v|$ over $v \in [a, d]$ yields $U_{[a,d]}(u)$, and integrating once more over $u \in [a_1, d_1]$ yields the mutual energy via $F''(x) = \log|x|$. Differentiating gives $U_{[a,d]}'(u) = \frac{1}{d - a}\log\big|\frac{u - a}{u - d}\big|$, which is strictly negative for $u < \frac{a + d}{2}$ and strictly positive for $u > \frac{a + d}{2}$. Hence $U_{[a,d]}$ is unimodal (decreasing then increasing) on $\R$, so its maximum on any $[L, R]$ is $\max(U_{[a,d]}(L), U_{[a,d]}(R))$.
+
+For~(2), $V_R'(u) = 0$ on $(\frac{1}{8}, \infty)$ is equivalent to $(u - \frac{1}{8})^2(u + 1) = u^3$, i.e., $48 u^2 - 15 u + 1 = 0$, whose roots are $\frac{15 \pm \sqrt{33}}{96}$. Since $\frac{15 - \sqrt{33}}{96} < \frac{1}{8} < \frac{15 + \sqrt{33}}{96} = u_2$, $V_R'$ changes sign from positive to negative uniquely at $u_2$.
+
+For~(3), on the same ray $|u(y) - u(s)| = \sqrt{1 + \kappa^2}\,|y - s|$, which immediately adds $\frac{1}{2}\log(1 + \kappa^2)$ to $U_{[a,d]}(y)$. On the conjugate ray,
+\[
+ |u(y) - \overline{u(s)}|^2 = \kappa^2(y - s)^2 + (y + s)^2 = (1 + \kappa^2)\Big((s + \alpha y)^2 + (\beta y)^2\Big),
+\]
+since $\alpha^2 + \beta^2 = 1$. Differentiating $G(t, r)$ with respect to $t$ gives $\frac{1}{2}\log(t^2 + r^2)$, yielding the closed-form formula for $U_{[a,d]}^{\mathrm{conj}}(y)$ (with $U_{[a,d]}^{\mathrm{conj}}(0) = \frac{1}{2}\log(1 + \kappa^2) + \frac{d\log d - a\log a}{d - a} - 1 < \infty$). Finally,
+\[
+ \frac{\partial}{\partial y} |u(y) - \overline{u(s)}|^2 = 2(1 + \kappa^2) y + 2(1 - \kappa^2) s > 0
+\]
+for all $y \ge 0, s > 0$ because $\kappa < 1$, proving that $U_{[a,d]}^{\mathrm{conj}}(y)$ is strictly increasing in $y \ge 0$.
+\end{proof}
+
+Applying Lemma~\ref{lem:segment-potentials} in outward-rounded rational interval arithmetic to the four piecewise-constant rational probability measures tabulated in Appendix~\ref{app:measures}---using closed-form energy on $\Gamma_+$, an $8$-subinterval left-Riemann lower bound on the strictly increasing conjugate-ray potential for $I(\nu_{-1})$ and a $2$-subinterval left-Riemann lower bound for $I(\nu_{-2})$, a mean-value derivative enclosure for $V_R(u(y))$ on $\Gamma_-$, and adaptive interval partitions of $[\frac{1}{8}, 10]$ and $[0, 6]$ paired with Lemma~\ref{lem:tail-bounds}---yields the following bounds.
+
+\begin{proposition}\label{prop:iv-cert}
+Let $\nu_{-1}$ ($13$ symmetric bin pairs on $\Gamma_-$, $\kappa = \frac{2}{5}$), $\nu_{-2}$ ($9$ symmetric bin pairs on $\Gamma_-$, $\kappa = \frac{9}{20}$), $\nu_3$ ($18$ bins on $[\frac{1}{8}, 2]$), and $\nu_4$ ($13$ bins on $[\frac{1}{8}, \frac{8357}{5000}] \subset [\frac{1}{8}, 2]$) be the rational piecewise-constant probability measures specified in Tables~\ref{tab:nu-m1}--\ref{tab:nu-4} of Appendix~\ref{app:measures}. Their outward-rounded interval-arithmetic evaluations (with supremum bounds $M_{\mathrm{sup}} = -4.675200000$, $-4.910024168$, $-4.366070407$, and $-4.659749620$, respectively), combined with Lemma~\ref{lem:tail-bounds} and Proposition~\ref{prop:monotonicity}, satisfy Table~\ref{tab:cert}.
+\end{proposition}
+
+\begin{table}[!htbp]
+\centering
+\caption{Outward-rounded interval-arithmetic bounds at $(A, B, C) = \big(4q, \frac{q-1}{2}, \frac{5q+1}{2}\big)$ with $I_{\mathrm{odd}} < 0.359292624$ for the rational measures of Appendix~\ref{app:measures}.}
+\label{tab:cert}
+\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Regime & Bins & Subintervals & $E_{\mathrm{up}}$ Upper Bound & Arith.\ $+$ Shift & Net Bound \\
+\midrule
+$z = -1$ ($1, \log 2, \pi^2$) & 13 pairs & 1,089 & $-0.40262012$ & $+0.40261433$ & $-0.00000579 < 0$ \\
+All $z \le -2$ & 9 pairs & 115 & $-0.45334606$ & $+0.42795590$ & $-0.02539016 < 0$ \\
+$z = 3$ & 18 & 645 & $-0.40266433$ & $+0.40261433$ & $-0.00005000 < 0$ \\
+All $z \ge 4$ & 13 & 98 & $-0.44598603$ & $+0.44593603$ & $-0.00005000 < 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We now prove Theorem~\ref{thm:unified} and Corollary~\ref{cor:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:unified} and Corollary~\ref{cor:main}]
+Assume for contradiction that~\eqref{eq:lin-rel} holds for some integer $z \in \Z \setminus \{0, 1, 2\}$ and some nonzero triple $(a, b, d) \in \Z^3 \setminus \{(0, 0, 0)\}$. As shown in Section~1, the irrationality of $e^a$ for $a \in \Z \setminus \{0\}$ implies $d \neq 0$.
+
+For every prime $q > Q_0(z, d)$, Propositions~\ref{prop:q-adic-nonvanishing} and~\ref{prop:total-arith} yield a positive integer $M_q$ such that $M_q J_q \in \Z \setminus \{0\}$. Hence $|M_q J_q| \ge 1$, so
+\[
+ 0 \le \limsup_{q \to \infty} \frac{\log |M_q J_q|}{A^2} \le \limsup_{q \to \infty} \frac{\log |J_q|}{A^2} + \limsup_{q \to \infty} \frac{\log M_q}{A^2}.
+\]
+By Propositions~\ref{prop:total-arith}, \ref{prop:heine-frostman}, \ref{prop:monotonicity}, and~\ref{prop:iv-cert} (Table~\ref{tab:cert}), the right-hand side is negative in every regime: at most $-0.00000579$ for $z = -1$, at most $-0.02539016$ for all $z \le -2$, at most $-0.00005000$ for $z = 3$, and at most $-0.00005000$ for all $z \ge 4$. This contradiction establishes Theorem~\ref{thm:unified}.
+
+For Corollary~\ref{cor:main}, set $z = -1$ in Theorem~\ref{thm:unified}. Since $\log(1 - 1/(-1)) = \log 2$ and $\Li_2(-1) = -\pi^2/12$, the numbers $1$, $\log 2$, and $\pi^2$ are linearly independent over $\Q$. In particular, neither $\pi^2/\log 2$ nor $\log 2 + \pi^2$ can be rational.
+\end{proof}
+
+\begin{remark}\label{rem:support}
+On $\Gamma_-$ at $z = -1$ ($\kappa = \frac{2}{5}$), the equilibrium measure is supported on $|y| \le 0.56$ and has equilibrium energy near $-0.4076$, compared to $-I_{\mathrm{odd}} - \frac{1}{16}\log 2 \approx -0.40261432$. The $13$-bin-pair rational measure $\nu_{-1}$ in Table~\ref{tab:nu-m1} yields the negative net exponent $-0.00000579 < 0$, while finer piecewise-constant discretizations capture a larger fraction of the $\approx 0.005$ equilibrium gap.
+\end{remark}
+
+%==============================================================================
+\appendix
+\section{Rational Probability Measures}\label{app:measures}
+%==============================================================================
+
+Tables~\ref{tab:nu-m1}--\ref{tab:nu-4} list the rational bin boundaries $[a_j, d_j]$ and rational weights $w_j$ (expressed as integer multiples of $10^{-5}$ with $\sum_j 10^5 w_j = 100\,000$) for the four piecewise-constant probability measures $\nu_{-1}$, $\nu_{-2}$, $\nu_3$, and $\nu_4$ used in Proposition~\ref{prop:iv-cert} and Table~\ref{tab:cert}. For $\nu_{-1}$ and $\nu_{-2}$, each row $j$ assigns total mass $w_j$ split equally ($\frac{1}{2} w_j$ on the upper ray $u(y) = \frac{1}{8} + \kappa y + i y$ and $\frac{1}{2} w_j$ on the lower ray $\overline{u(y)}$, $y \in [a_j, d_j]$).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Rational measure $\nu_{-1}$ on $\Gamma_-$ ($\kappa = 2/5$, $13$ symmetric bin pairs; $\sum_j 10^5 w_j = 100000$).}
+\label{tab:nu-m1}
+\begin{tabular}{@{}r c r @{\hspace{2em}} r c r@{}}
+\toprule
+$j$ & $[a_j, d_j]$ ($y$) & $10^5 w_j$ & $j$ & $[a_j, d_j]$ ($y$) & $10^5 w_j$ \\
+\midrule
+1 & $[0, \frac{429}{10000}]$ & 16416 & 8 & $[\frac{3}{10}, \frac{3429}{10000}]$ & 6112 \\
+2 & $[\frac{429}{10000}, \frac{857}{10000}]$ & 13593 & 9 & $[\frac{3429}{10000}, \frac{3857}{10000}]$ & 5230 \\
+3 & $[\frac{857}{10000}, \frac{643}{5000}]$ & 12068 & 10 & $[\frac{3857}{10000}, \frac{2143}{5000}]$ & 4401 \\
+4 & $[\frac{643}{5000}, \frac{857}{5000}]$ & 10447 & 11 & $[\frac{2143}{5000}, \frac{2357}{5000}]$ & 3522 \\
+5 & $[\frac{857}{5000}, \frac{2143}{10000}]$ & 9206 & 12 & $[\frac{2357}{5000}, \frac{5143}{10000}]$ & 2598 \\
+6 & $[\frac{2143}{10000}, \frac{2571}{10000}]$ & 8037 & 13 & $[\frac{5143}{10000}, \frac{5571}{10000}]$ & 1319 \\
+7 & $[\frac{2571}{10000}, \frac{3}{10}]$ & 7051 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Rational measure $\nu_{-2}$ on $\Gamma_-$ ($\kappa = 9/20$, $9$ symmetric bin pairs; $\sum_j 10^5 w_j = 100000$).}
+\label{tab:nu-m2}
+\begin{tabular}{@{}r c r @{\hspace{2em}} r c r@{}}
+\toprule
+$j$ & $[a_j, d_j]$ ($y$) & $10^5 w_j$ & $j$ & $[a_j, d_j]$ ($y$) & $10^5 w_j$ \\
+\midrule
+1 & $[0, \frac{7}{125}]$ & 23672 & 6 & $[\frac{7}{25}, \frac{42}{125}]$ & 8223 \\
+2 & $[\frac{7}{125}, \frac{14}{125}]$ & 17043 & 7 & $[\frac{42}{125}, \frac{49}{125}]$ & 6533 \\
+3 & $[\frac{14}{125}, \frac{21}{125}]$ & 14777 & 8 & $[\frac{49}{125}, \frac{56}{125}]$ & 4814 \\
+4 & $[\frac{21}{125}, \frac{28}{125}]$ & 12083 & 9 & $[\frac{56}{125}, \frac{63}{125}]$ & 2770 \\
+5 & $[\frac{28}{125}, \frac{7}{25}]$ & 10085 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Rational measure $\nu_3$ on $\Gamma_+ = [\frac{1}{8}, \infty)$ ($18$ bins; $\sum_j 10^5 w_j = 100000$).}
+\label{tab:nu-3}
+\begin{tabular}{@{}r c r @{\hspace{2em}} r c r@{}}
+\toprule
+$j$ & $[a_j, d_j]$ ($u$) & $10^5 w_j$ & $j$ & $[a_j, d_j]$ ($u$) & $10^5 w_j$ \\
+\midrule
+1 & $[\frac{1}{8}, \frac{6259}{50000}]$ & 1234 & 10 & $[\frac{4113}{12500}, \frac{10271}{25000}]$ & 8003 \\
+2 & $[\frac{6259}{50000}, \frac{6333}{50000}]$ & 1788 & 11 & $[\frac{10271}{25000}, \frac{25639}{50000}]$ & 8048 \\
+3 & $[\frac{6333}{50000}, \frac{13107}{100000}]$ & 3099 & 12 & $[\frac{25639}{50000}, \frac{3983}{6250}]$ & 7943 \\
+4 & $[\frac{13107}{100000}, \frac{14023}{100000}]$ & 4039 & 13 & $[\frac{3983}{6250}, \frac{78683}{100000}]$ & 7674 \\
+5 & $[\frac{14023}{100000}, \frac{15611}{100000}]$ & 5141 & 14 & $[\frac{78683}{100000}, \frac{24099}{25000}]$ & 7240 \\
+6 & $[\frac{15611}{100000}, \frac{723}{4000}]$ & 6043 & 15 & $[\frac{24099}{25000}, \frac{58561}{50000}]$ & 6603 \\
+7 & $[\frac{723}{4000}, \frac{21629}{100000}]$ & 6821 & 16 & $[\frac{58561}{50000}, \frac{141121}{100000}]$ & 5667 \\
+8 & $[\frac{21629}{100000}, \frac{828}{3125}]$ & 7412 & 17 & $[\frac{141121}{100000}, \frac{168659}{100000}]$ & 4222 \\
+9 & $[\frac{828}{3125}, \frac{4113}{12500}]$ & 7799 & 18 & $[\frac{168659}{100000}, 2]$ & 1224 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Rational measure $\nu_4$ on $\Gamma_+ = [\frac{1}{8}, \infty)$ ($13$ bins; $\sum_j 10^5 w_j = 100000$).}
+\label{tab:nu-4}
+\begin{tabular}{@{}r c r @{\hspace{2em}} r c r@{}}
+\toprule
+$j$ & $[a_j, d_j]$ ($u$) & $10^5 w_j$ & $j$ & $[a_j, d_j]$ ($u$) & $10^5 w_j$ \\
+\midrule
+1 & $[\frac{1}{8}, \frac{127}{1000}]$ & 4928 & 8 & $[\frac{4343}{10000}, \frac{2813}{5000}]$ & 9975 \\
+2 & $[\frac{127}{1000}, \frac{1369}{10000}]$ & 5058 & 9 & $[\frac{2813}{5000}, \frac{3597}{5000}]$ & 9374 \\
+3 & $[\frac{1369}{10000}, \frac{199}{1250}]$ & 8204 & 10 & $[\frac{3597}{5000}, \frac{2267}{2500}]$ & 8481 \\
+4 & $[\frac{199}{1250}, \frac{493}{2500}]$ & 9076 & 11 & $[\frac{2267}{2500}, \frac{5633}{5000}]$ & 7203 \\
+5 & $[\frac{493}{2500}, \frac{2539}{10000}]$ & 10096 & 12 & $[\frac{5633}{5000}, \frac{13809}{10000}]$ & 5338 \\
+6 & $[\frac{2539}{10000}, \frac{3321}{10000}]$ & 10353 & 13 & $[\frac{13809}{10000}, \frac{8357}{5000}]$ & 1578 \\
+7 & $[\frac{3321}{10000}, \frac{4343}{10000}]$ & 10336 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\section*{Use of Artificial Intelligence}
+This work was carried out over a two-month period with AI assistance from Gemini 4 for proof development, algebraic and numerical verification, assistance in Lean~4 formalization, literature search, and LaTeX manuscript preparation. All mathematical statements, proofs, and computations were independently checked and verified by the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{Apery1979}
+R.~Ap\'ery,
+\textit{Irrationalit\'e de $\zeta(2)$ et $\zeta(3)$},
+Ast\'erisque \textbf{61} (1979), 11--13.
+
+\bibitem{Beukers1979}
+F.~Beukers,
+\textit{A note on the irrationality of $\zeta(2)$ and $\zeta(3)$},
+Bull.\ London Math.\ Soc.\ \textbf{11} (1979), no.~3, 268--272.
+
+\bibitem{CDT2024}
+F.~Calegari, V.~Dimitrov, and Y.~Tang,
+\textit{The linear independence of $1$, $\zeta(2)$, and $L(2, \chi_{-3})$},
+preprint, \href{https://arxiv.org/abs/2408.15403}{arXiv:2408.15403} (2024).
+
+\bibitem{Fauzan2026}
+A.~Fauzan,
+\textit{$\zeta(5)$ is irrational},
+Zenodo preprint, doi:10.5281/zenodo.22826419 (2026).
+
+\bibitem{Hata1993}
+M.~Hata,
+\textit{Rational approximations to the dilogarithm},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{336} (1993), no.~1, 363--387.
+
+\bibitem{HaynesZudilin2015}
+A.~Haynes and W.~Zudilin,
+\textit{Hankel determinants of zeta values},
+SIGMA \textbf{11} (2015), 101, 5~pp.
+
+\bibitem{Lai2026}
+L.~Lai,
+\textit{The linear independence of $1$, $\zeta(3)$, and $\zeta(4)$},
+preprint, \href{https://arxiv.org/abs/2610.06838}{arXiv:2610.06838v2} (2026).
+
+\bibitem{Prellberg2026}
+T.~Prellberg,
+\textit{Three irrationality results for the dilogarithm: Rhin--Viola and Viola--Zudilin constructions at $-1/4$, $1/5$, and $-1/3$},
+preprint, \href{https://arxiv.org/abs/2609.06895}{arXiv:2609.06895} (2026).
+
+\bibitem{RhinViola2005}
+G.~Rhin and C.~Viola,
+\textit{The permutation group method for the dilogarithm},
+Ann.\ Sc.\ Norm.\ Super.\ Pisa Cl.\ Sci.\ (5) \textbf{4} (2005), no.~3, 389--437.
+
+\bibitem{RhinViola2019}
+G.~Rhin and C.~Viola,
+\textit{Linear independence of $1$, $\Li_1$ and $\Li_2$},
+Mosc.\ J.\ Comb.\ Number Theory \textbf{8} (2019), no.~1, 81--96.
+
+\bibitem{SaffTotik1997}
+E.~B.~Saff and V.~Totik,
+\textit{Logarithmic Potentials with External Fields},
+Grundlehren der mathematischen Wissenschaften, vol.~316, Springer-Verlag, Berlin, 1997.
+
+\bibitem{ViolaZudilin2018}
+C.~Viola and W.~Zudilin,
+\textit{Linear independence of dilogarithmic values},
+J.\ Reine Angew.\ Math.\ \textbf{736} (2018), 193--223.
+
+\bibitem{Zudilin2017}
+W.~Zudilin,
+\textit{A determinantal approach to irrationality},
+Constr.\ Approx.\ \textbf{45} (2017), no.~2, 301--310.
+
+\end{thebibliography}
+
+\vspace{12pt}
+\noindent\textsc{Prince Anand}\\
+\emph{E-mail address:} \texttt{princeanand123pc@gmail.com}
+
+\end{document}
