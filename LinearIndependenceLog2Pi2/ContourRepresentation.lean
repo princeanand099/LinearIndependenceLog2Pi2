@@ -765,7 +765,7 @@ theorem hairpinInt_WnegX_eq_Sw (q : ℕ) (b d : ℤ) {x : ℝ} (hx : 1 < x) (P :
         have : ((-1 : ℂ) ^ k) ^ 2 = 1 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
         exact eq_inv_of_mul_eq_one_right (by simpa [sq] using this)
       rw [h1, ← mul_zpow]
-      push_cast; ring
+      push_cast; ring_nf
     field_simp [hpi_ne, I_ne_zero]
     rw [← hneg_pow]; ring
   have hint_bot := integrableOn_WnegX_horiz q b d hx P (y := -(1 / 2)) (by norm_num)
