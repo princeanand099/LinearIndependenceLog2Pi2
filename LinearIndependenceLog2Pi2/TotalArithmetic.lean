@@ -191,7 +191,7 @@ lemma neg_log_abs_Jq_explicit_le {q : ℕ} {z a b d : ℤ}
     haveI : Fact p.Prime := ⟨hpr⟩
     have hpA : A < p := by
       by_contra hle
-      push_neg at hle
+      push Not at hle
       exact hp.2 (Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hpr.pos, hle⟩, hpr⟩)
     have hpz1 : ¬ ((p : ℤ) ∣ (z - 1)) := by
       intro hdvd
@@ -275,14 +275,14 @@ lemma neg_log_abs_Jq_explicit_le {q : ℕ} {z a b d : ℤ}
     · rw [if_neg hbad]
       have hnot : ¬ (p ^ 2 ≤ 2 * C ∨ (p : ℤ) ∣ z ∨ (p : ℤ) ∣ (z - 1)) := by
         intro h; exact hbad (Finset.mem_filter.mpr ⟨hp, h⟩)
-      push_neg at hnot
+      push Not at hnot
       obtain ⟨hp2, hpz, hpz1⟩ := hnot
       have hpA : p ≤ A := (Finset.mem_Icc.mp hp_mem.1).2
       by_cases hp32 : A < 32 * p
       · have hscb := prop_scb_phiOdd p q hq_odd hq5 z a b d hz0 hz1 hpz hpz1 hp2 hp32 hpA hJq
         have := mul_le_mul_of_nonneg_right hscb hlogp
         linarith
-      · push_neg at hp32
+      · push Not at hp32
         have hmed := (prop_medium_primes_uniform p q hq_odd hq5 z a b d hz0 hz1 hpz1 hp2).le_padicValRat hJq
         have hmedR : -(padicValRat p r : ℝ) ≤ 2 * (C : ℝ) := by
           have : -(2 * (C : ℝ)) ≤ (padicValRat p r : ℝ) := by exact_mod_cast hmed
@@ -502,7 +502,7 @@ theorem prop_5_3_total_arithmetic {z a b d : ℤ}
       rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
       norm_num
     by_contra hgt
-    push_neg at hgt
+    push Not at hgt
     have : (2 : ℝ) ^ (4 : ℕ) < ((6 : ℝ) ^ (1 / 4 : ℝ)) ^ (4 : ℕ) :=
       pow_lt_pow_left₀ hgt (by norm_num) (by norm_num)
     rw [h1] at this; norm_num at this
