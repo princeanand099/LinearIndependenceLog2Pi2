@@ -137,12 +137,13 @@ jobs:
 
               echo "=== 4. LAKE COMPARATOR (DEFAULT LEAN + NANODA) ==="
               if [ "$build_rc" -eq 0 ] && [ "$audit_rc" -eq 0 ]; then
+                export PATH="$(lean --print-prefix)/bin:$PATH"
                 if [ "$PARANOID" = "true" ]; then
                   echo "Running lake comparator --paranoid (all bundled v4.35.0 kernels)"
                   COMP_ARGS="--paranoid"
                 else
                   python3 -c 'import json; cfg = json.load(open("comparator.json")); cfg["enable_nanoda"] = True; json.dump(cfg, open("/tmp/comparator_nanoda.json", "w"), indent=2)'
-                  echo "Running lake comparator with default Lean kernel + NanoDa"
+                  echo "Running lake comparator with default Lean kernel + NanoDa ($(which nanoda_bin))"
                   COMP_ARGS="--config /tmp/comparator_nanoda.json"
                 fi
                 timeout 3600 lake comparator $COMP_ARGS 2>&1
