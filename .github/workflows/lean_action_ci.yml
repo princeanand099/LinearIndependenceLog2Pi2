@@ -9,10 +9,15 @@ on:
   workflow_dispatch:
     inputs:
       full_verify:
-        description: "Run statement lock, static hygiene, AuditAxioms, SanityChecks, and lake comparator"
+        description: "Run statement lock, static hygiene, AuditAxioms, SanityChecks, and lake comparator (Lean + NanoDa)"
         required: false
         type: boolean
         default: true
+      paranoid:
+        description: "Run all bundled v4.35.0 kernels (lean, leanchecker-paranoid, nanoda, lean4lean, con-leche, con-ron)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -73,6 +78,7 @@ jobs:
         id: build
         env:
           FULL_VERIFY: ${{ (github.event_name == 'workflow_dispatch' && inputs.full_verify) || startsWith(github.ref, 'refs/tags/v') }}
+          PARANOID: ${{ github.event_name == 'workflow_dispatch' && inputs.paranoid }}
         run: |
           lake exe cache get >/dev/null 2>&1 || true
           set +e
@@ -129,13 +135,21 @@ jobs:
                 audit_rc=$build_rc
               fi
 
-              echo "=== 4. LAKE COMPARATOR ==="
+              echo "=== 4. LAKE COMPARATOR (DEFAULT LEAN + NANODA) ==="
               if [ "$build_rc" -eq 0 ] && [ "$audit_rc" -eq 0 ]; then
-                timeout 3600 lake comparator 2>&1
+                if [ "$PARANOID" = "true" ]; then
+                  echo "Running lake comparator --paranoid (all bundled v4.35.0 kernels)"
+                  COMP_ARGS="--paranoid"
+                else
+                  python3 -c 'import json; cfg = json.load(open("comparator.json")); cfg["enable_nanoda"] = True; json.dump(cfg, open("/tmp/comparator_nanoda.json", "w"), indent=2)'
+                  echo "Running lake comparator with default Lean kernel + NanoDa"
+                  COMP_ARGS="--config /tmp/comparator_nanoda.json"
+                fi
+                timeout 3600 lake comparator $COMP_ARGS 2>&1
                 comp_rc=$?
                 if [ "$comp_rc" -ne 0 ] && [ "$comp_rc" -ne 124 ] && ! bwrap --ro-bind / / true >/dev/null 2>&1; then
                   echo "NOTE: bwrap user namespaces restricted on runner; retrying with --inadvisably-no-sandbox"
-                  timeout 3600 lake comparator --inadvisably-no-sandbox 2>&1
+                  timeout 3600 lake comparator $COMP_ARGS --inadvisably-no-sandbox 2>&1
                   comp_rc=$?
                 fi
               else
