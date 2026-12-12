@@ -14,11 +14,11 @@ The proof constructs $C \times C$ Hankel determinants $J_q$ in the $8 : 1 : 5$ p
 
 ## Lean formalization
 
-The Lean 4 development (pinned to `v4.35.0` in `lean-toolchain`, with Mathlib4 and `leanprover/comparator` pinned in `lakefile.toml`) formalizes Theorem 1.1 and Corollary 1.2 of the accompanying manuscript ([PDF](Linear%20Independence1_Log2_Pi2.pdf), [LaTeX](linear_independence_1_log2_pi2.tex)) with no hypotheses and no external axioms, including self-contained proofs of Niven's irrationality of $e^a$, rectangle residue calculus, the Prime Number Theorem for Chebyshev's $\psi$ and $\theta$, Saff–Totik Theorem I.1.8, Heine's determinant identity, and outward-rounded fixed-point integer interval arithmetic (scale $10^9$).
+The Lean 4 development (pinned to `v4.35.0` in `lean-toolchain`, with Mathlib4 and `leanprover/comparator` pinned in `lakefile.toml`) formalizes Theorem 1.1 and Corollary 1.2 with no hypotheses and no external axioms, including self-contained proofs of Niven's irrationality of $e^a$, rectangle residue calculus, the Prime Number Theorem for Chebyshev's $\psi$ and $\theta$, Saff–Totik Theorem I.1.8, Heine's determinant identity, and outward-rounded fixed-point integer interval arithmetic (scale $10^9$).
 
-*Note on the manuscript:* Because the Lean 4 formalization was completed after the manuscript was originally drafted, the accompanying PDF/LaTeX write-up may still contain minor repairable errors or discrepancies relative to the formal proof. The manuscript has been synced to the Lean formalization as closely as possible, and community pull requests to further align the exposition with the formal proof are welcome.
+*Preprint status:* A human-readable preprint is currently in preparation and will be released as soon as possible.
 
-| Manuscript Result | Lean Declaration | Module |
+| Result | Lean Declaration | Module |
 | :--- | :--- | :--- |
 | Theorem 1.1 ($\mathbb{Q}$-linear independence for $z \in \mathbb{Z} \setminus \{0, 1, 2\}$) | `LinearIndependenceLog2Pi2.unified_dilog_linear_independent` | `LinearIndependenceLog2Pi2/MainTheorem.lean`, `comparator/Challenge.lean` |
 | Corollary 1.2 ($1, \log 2, \pi^2$ and irrationality of $\pi^2/\log 2$, $\log 2 + \pi^2$) | `LinearIndependenceLog2Pi2.log2_pi2_corollary` | `LinearIndependenceLog2Pi2/MainTheorem.lean`, `comparator/Challenge.lean` |
